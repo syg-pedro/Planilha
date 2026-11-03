@@ -172,7 +172,8 @@ defineExpose({ focusFirst })
   border-bottom-right-radius: 0;
 }
 @media (max-width: 767px) {
-  .base-modal--sheet {
+  .base-modal--sheet,
+  .base-modal--auto {
     top: calc(
       var(--base-modal-viewport-top, 0px) +
         var(--base-modal-viewport-height, 100dvh)

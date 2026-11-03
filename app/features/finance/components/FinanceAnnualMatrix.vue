@@ -28,8 +28,10 @@
       color="error"
       variant="subtle"
       icon="i-lucide-circle-alert"
+      orientation="horizontal"
+      :ui="{ description: 'max-md:hidden' }"
       :title="`${overdue.length === 1 ? '1 lançamento vencido' : `${overdue.length} lançamentos vencidos`} sem pagamento · ${fmt(overdueTotal)}`"
-      description="Ficam em meses anteriores e não entram em Falta pagar deste período."
+      description="Venceram até hoje e ainda não foram pagos."
       :actions="[{ label: 'Ver vencidos', color: 'neutral', variant: 'outline', onClick: showOverdue }]"
     />
     <FinancePeriodSummary
@@ -97,7 +99,8 @@
       ></FinanceEntryEditorModal
     >
     <BaseModal
-      :open="Boolean(confirmation)"
+      v-if="confirmation"
+      :open="true"
       title="Excluir lançamento"
       :max-width="480"
       :busy="busy"
@@ -105,7 +108,7 @@
     >
       <template v-if="confirmation"
         ><p>{{ operationEntries.length }} lançamento(s){{ operationDates ? ` · ${operationDates}` : '' }}.</p>
-        <p>A exclusão é permanente. Confira antes de confirmar.</p>
+        <p>Logo depois de excluir, dá para desfazer pelo aviso na tela.</p>
         <UAlert v-if="error" color="error" variant="subtle" :description="error" role="alert" /></template
       >
       <template #footer
@@ -143,7 +146,7 @@ const { formatDate } = useDateFormat()
 const { format: fmt } = useCurrency()
 const todayDate = new Intl.DateTimeFormat('en-CA', { timeZone: store.settings.timezone || 'America/Sao_Paulo' }).format(new Date())
 const overdue = computed(() =>
-  store.entries.filter((entry) => entry.kind === 'expense' && entry.status !== 'paid' && entry.dueDate < todayDate)
+  store.entries.filter((entry) => entry.kind === 'expense' && entry.status !== 'paid' && entry.dueDate <= todayDate)
 )
 const overdueTotal = computed(() => sumMoney(overdue.value.map((entry) => entry.amount)))
 // Abre a Lista a partir do vencido mais antigo, só com pendentes.
@@ -190,7 +193,7 @@ const editorEntry = ref<FinanceEntry | null>(null),
   highlighted = ref<string[]>([])
 let feedbackToastId: string | number | undefined
 let feedbackTimer: ReturnType<typeof setTimeout> | undefined
-function announce(message: string, ids: string[] = [], undo?: FinanceEntry) {
+function announce(message: string, ids: string[] = [], undo?: FinanceEntry[], undoMessage = 'Status anterior restaurado.') {
   if (feedbackToastId !== undefined) toast.remove(feedbackToastId)
   feedbackToastId = toast.add({
     title: message,
@@ -204,7 +207,7 @@ function announce(message: string, ids: string[] = [], undo?: FinanceEntry) {
       variant: 'outline',
       loadingAuto: true,
       closeOnClick: false,
-      onClick: () => restoreStatus(undo)
+      onClick: () => restoreEntries(undo, undoMessage)
     }] : []
   }).id
   highlighted.value = ids
@@ -232,7 +235,7 @@ function newEntry(month = focusMonth.value) {
   const account = store.accounts.find((account) => account.id === query.value.accountId)
   const maxDay = new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0)).getUTCDate()
   const day = Math.min(maxDay, Math.max(1, account?.dueDay ?? 1))
-  const date = `${month}-${String(day).padStart(2, '0')}`,
+  const date = month === todayDate.slice(0, 7) ? todayDate : `${month}-${String(day).padStart(2, '0')}`,
     now = new Date().toISOString()
   editorEntry.value = {
     id: crypto.randomUUID(),
@@ -294,14 +297,14 @@ async function toggleEntryStatus(entry: FinanceEntry) {
         ? 'Lançamento marcado como pendente.'
         : entry.kind === 'income'
           ? 'Recebimento confirmado.'
-          : 'Pagamento confirmado.', [entry.id], previous)
+          : 'Pagamento confirmado.', [entry.id], [previous])
   }
 }
-async function restoreStatus(previous: FinanceEntry) {
-  if (await persist([previous], [], false)) {
+async function restoreEntries(previous: FinanceEntry[], message: string) {
+  if (await persist(previous, [], false)) {
     announce(store.offlineQueue.length
-      ? 'Status restaurado neste dispositivo. Pendente de sincronização.'
-      : 'Status anterior restaurado.', [previous.id])
+      ? 'Restaurado neste dispositivo. Pendente de sincronização.'
+      : message, previous.map((entry) => entry.id))
   }
 }
 
@@ -319,9 +322,11 @@ function requestDeleteEntry(id: string) {
 }
 async function confirmOperation() {
   if (!confirmation.value) return
-  if (await persist([], operationEntries.value.map((entry) => entry.id))) {
+  const removed = operationEntries.value.map((entry) => ({ ...entry }))
+  if (await persist([], removed.map((entry) => entry.id), false)) {
     confirmation.value = null
     editorEntry.value = null
+    announce(removed.length === 1 ? 'Lançamento excluído.' : `${removed.length} lançamentos excluídos.`, [], removed, 'Lançamento restaurado.')
   }
 }
 watch(

@@ -22,6 +22,7 @@
       >
     </div>
     <BaseButton
+      v-if="!compact"
       variant="primary"
       class="planilha-toolbar__new"
       :aria-label="`Novo lançamento em ${monthLabel}`"

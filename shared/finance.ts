@@ -1,4 +1,4 @@
-import { monthKey, parseIsoDate } from './date'
+import { addMonths, monthKey, parseIsoDate, toIsoDate, withDay } from './date'
 import { sumMoney } from './money'
 import type {
   Account,
@@ -249,4 +249,26 @@ export const buildHeatmap = (entries: FinanceEntry[]): { day: number; month: str
         value: entry.amount
       }
     })
+}
+
+export const cardPurchaseInstallments = (
+  purchaseDate: string,
+  total: number,
+  count: number,
+  closingDay: number | null,
+  dueDay: number | null
+): { dueDate: string; amount: number }[] => {
+  const purchase = parseIsoDate(purchaseDate)
+  const day = purchase.getUTCDate()
+  const closingOffset = closingDay != null && day > closingDay ? 1 : 0
+  const dueOffset = closingDay != null
+    ? closingOffset + (dueDay != null && dueDay <= closingDay ? 1 : 0)
+    : dueDay != null && dueDay < day ? 1 : 0
+  const cents = Math.round(total * 100)
+  const base = Math.floor(cents / count)
+  const rest = cents - base * count
+  return Array.from({ length: count }, (_, index) => ({
+    dueDate: toIsoDate(withDay(addMonths(purchase, dueOffset + index), dueDay ?? day)),
+    amount: (base + (index === 0 ? rest : 0)) / 100
+  }))
 }

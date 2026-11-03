@@ -5,18 +5,17 @@ import sharp from 'sharp'
 
 // One geometric mark supplies SVG, raster, Android vector and monochrome exports.
 const root = fileURLToPath(new URL('../', import.meta.url))
-const palette = { background: '#0F172A', primary: '#00DC82', mint: '#A7F3D0' }
+const palette = { background: '#07080C', primary: '#39FF9F', mint: '#34E7FF' }
 const resourceRoot = 'android/app/src/main/res'
 const roundRect = (x, y, width, height, radius = 6) =>
   `M${x + radius} ${y}H${x + width - radius}Q${x + width} ${y} ${x + width} ${y + radius}V${y + height - radius}Q${x + width} ${y + height} ${x + width - radius} ${y + height}H${x + radius}Q${x} ${y + height} ${x} ${y + height - radius}V${y + radius}Q${x} ${y} ${x + radius} ${y}Z`
 const paths = [
-  { d: roundRect(0, 10, 29, 24) },
-  { d: 'M38.5 9L56.5 6Q62.5 5 62.5 11V29Q62.5 34 57.5 34H38.5Q33.5 34 33.5 29V15Q33.5 10 38.5 9Z' },
-  { d: 'M72 5L89 0.5Q96 -1 96 7V29Q96 34 91 34H72Q67 34 67 29V11Q67 6 72 5Z', accent: true },
-  ...[0, 33.5, 67].map(x => ({ d: roundRect(x, 38.5, 29, 26) })),
-  { d: roundRect(0, 69, 29, 27) }
+  { d: `${roundRect(0, 0, 96, 96, 18)}${roundRect(9, 9, 78, 78, 10)}`, evenOdd: true },
+  { d: roundRect(4, 30, 88, 9, 0) },
+  { d: roundRect(30, 34, 9, 58, 0) },
+  { d: roundRect(52, 52, 30, 30, 7), accent: true }
 ]
-const mark = (monochrome = false) => paths.map(path => `<path fill="${monochrome ? '#FFFFFF' : path.accent ? palette.mint : palette.primary}" d="${path.d}"/>`).join('')
+const mark = (monochrome = false) => paths.map(path => `<path fill="${monochrome ? '#FFFFFF' : path.accent ? palette.mint : palette.primary}"${path.evenOdd ? ' fill-rule="evenodd"' : ''} d="${path.d}"/>`).join('')
 const placeMark = (size, fraction = 0.64, monochrome = false) => {
   const inset = size * (1 - fraction) / 2
   return `<g transform="translate(${inset} ${inset}) scale(${size * fraction / 96})">${mark(monochrome)}</g>`
@@ -32,7 +31,7 @@ const png = async (source, size) => sharp(Buffer.from(source)).resize(size, size
 const vector = (monochrome = false, size = 108, scale = 0.5, inset = 30) => `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="${size}dp" android:height="${size}dp" android:viewportWidth="${size}" android:viewportHeight="${size}">
     <group android:translateX="${inset}" android:translateY="${inset}" android:scaleX="${scale}" android:scaleY="${scale}">
-${paths.map(path => `        <path android:fillColor="${monochrome ? '#FFFFFFFF' : path.accent ? palette.mint : palette.primary}" android:pathData="${path.d}" />`).join('\n')}
+${paths.map(path => `        <path android:fillColor="${monochrome ? '#FFFFFFFF' : path.accent ? palette.mint : palette.primary}"${path.evenOdd ? ' android:fillType="evenOdd"' : ''} android:pathData="${path.d}" />`).join('\n')}
     </group>
 </vector>
 `
@@ -111,7 +110,7 @@ const preview = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="54
 <g font-family="Arial,sans-serif"><text x="48" y="58" fill="#F8FAFC" font-size="24" font-weight="600">Planilha</text><text x="48" y="87" fill="#94A3B8" font-size="15">Nova identidade · navegador e Android</text>
 <g transform="translate(100 124)">${svg(192, { round: true })}</g>
 <g clip-path="url(#circle)"><rect x="404" y="124" width="192" height="192" fill="${palette.background}"/><g transform="translate(356 76) scale(2.6666667)"><g transform="translate(30 30) scale(.5)">${mark()}</g></g></g>
-<g clip-path="url(#squircle)"><rect x="684" y="124" width="192" height="192" fill="#D1FAE5"/><g transform="translate(636 76) scale(2.6666667)"><g transform="translate(30 30) scale(.5)">${paths.map(path => `<path fill="#064E3B" d="${path.d}"/>`).join('')}</g></g></g>
+<g clip-path="url(#squircle)"><rect x="684" y="124" width="192" height="192" fill="#D1FAE5"/><g transform="translate(636 76) scale(2.6666667)"><g transform="translate(30 30) scale(.5)">${paths.map(path => `<path fill="#064E3B"${path.evenOdd ? ' fill-rule="evenodd"' : ''} d="${path.d}"/>`).join('')}</g></g></g>
 <g fill="#CBD5E1" font-size="15" text-anchor="middle"><text x="196" y="350">Aplicativo / PWA</text><text x="500" y="350">Android adaptável</text><text x="780" y="350">Android com tema</text></g>
 <rect x="48" y="392" width="904" height="100" rx="16" fill="${palette.background}" stroke="#1E293B"/>
 <g transform="translate(72 420)">${svg(32, { fraction: 0.78, round: true })}</g><text x="120" y="442" fill="#E2E8F0" font-size="16">Configurações · Planilha</text>

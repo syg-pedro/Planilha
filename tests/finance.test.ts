@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildExpensePaymentCycles, computeKpis, sortExpenseColumnTitlesByDueDate } from '../shared/finance'
+import { buildExpensePaymentCycles, cardPurchaseInstallments, computeKpis, sortExpenseColumnTitlesByDueDate } from '../shared/finance'
+import { sumMoney } from '../shared/money'
 import type { Account, FinanceEntry } from '../shared/types'
 
 const accounts: Account[] = [
@@ -112,5 +113,22 @@ describe('sortExpenseColumnTitlesByDueDate', () => {
     ])
 
     expect(orderedTitles).toEqual(['Aluguel', 'Contas'])
+  })
+})
+
+describe('cardPurchaseInstallments', () => {
+  it('puts each installment on the invoice the purchase falls into', () => {
+    expect(cardPurchaseInstallments('2026-11-03', 300, 3, 28, 5).map((item) => item.dueDate)).toEqual(['2026-12-05', '2027-01-05', '2027-02-05'])
+    expect(cardPurchaseInstallments('2026-11-29', 100, 1, 28, 5)[0]!.dueDate).toBe('2027-01-05')
+    expect(cardPurchaseInstallments('2026-11-10', 100, 1, 11, 25)[0]!.dueDate).toBe('2026-11-25')
+    expect(cardPurchaseInstallments('2026-11-12', 100, 1, 11, 25)[0]!.dueDate).toBe('2026-12-25')
+    expect(cardPurchaseInstallments('2026-11-20', 100, 1, null, 10)[0]!.dueDate).toBe('2026-12-10')
+    expect(cardPurchaseInstallments('2027-01-15', 100, 2, 31, 31).map((item) => item.dueDate)).toEqual(['2027-02-28', '2027-03-31'])
+  })
+
+  it('splits the total in cents and keeps the remainder on the first installment', () => {
+    const items = cardPurchaseInstallments('2026-11-03', 100, 3, 28, 5)
+    expect(items.map((item) => item.amount)).toEqual([33.34, 33.33, 33.33])
+    expect(sumMoney(items.map((item) => item.amount))).toBe(100)
   })
 })

@@ -39,6 +39,7 @@
       </template>
     </UDashboardPanel>
 
+    <UButton v-if="isMobile && !keyboardOpen" :to="linkTo('planilha', { new: '1' })" icon="i-lucide-plus" color="primary" size="xl" aria-label="Novo lançamento" class="app-fab" />
     <div v-if="isMobile && !keyboardOpen" ref="bottomNavigationElement" class="app-mobile-bar">
       <UNavigationMenu :items="bottomMenu" orientation="horizontal" as="nav" aria-label="Principal" :ui="bottomNavigationUi" />
     </div>
@@ -197,7 +198,8 @@ html { scroll-padding-top: calc(var(--app-header-height, 48px) + 12px); }
 .app-content--planilha { max-width: none; }
 .app-mobile-bar { position: fixed; z-index: 40; inset: auto 0 0; height: calc(56px + env(safe-area-inset-bottom, 0px)); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--ui-bg); border-top: 1px solid var(--ui-border); }
 .app-shell--mobile { --app-content-gap: 10px; }
-.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset, 56px) + var(--app-content-gap)); padding-left: max(var(--app-content-gap), env(safe-area-inset-left, 0px)); padding-right: max(var(--app-content-gap), env(safe-area-inset-right, 0px)); }
+.app-fab { position: fixed; z-index: 41; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--app-bottom-offset, 56px) + 16px); width: 56px; height: 56px; justify-content: center; border-radius: 999px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); }
+.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset, 56px) + var(--app-content-gap) + 72px); padding-left: max(var(--app-content-gap), env(safe-area-inset-left, 0px)); padding-right: max(var(--app-content-gap), env(safe-area-inset-right, 0px)); }
 .app-shell--mobile .app-header { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 .app-shell--mobile .app-header-action { width: 44px; height: 44px; }
 </style>
