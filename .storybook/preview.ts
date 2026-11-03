@@ -15,7 +15,7 @@ setup((app) => {
     theme.id = 'storybook-ui-theme'
     document.head.append(theme)
   }
-  theme.textContent = uiThemeCss({ version: 1, preset: 'default' }, 'light')
+  theme.textContent = uiThemeCss({ version: 1, preset: 'neon' }, 'light')
 })
 
 const preview: Preview = {

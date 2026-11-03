@@ -42,7 +42,7 @@ export const DEFAULT_DASHBOARD_CONFIG: DashboardConfig = {
   ],
   sortMode: 'date_asc',
   defaultRange: 'month',
-  uiTheme: { version: 1, preset: 'default' }
+  uiTheme: { version: 1, preset: 'neon' }
 }
 
 export const MONTH_ALIASES: Record<string, number> = {

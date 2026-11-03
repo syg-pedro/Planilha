@@ -6,20 +6,20 @@ export * from './uiThemeTypes'
 export const UI_THEME_PRESETS = presets
 export const UI_THEME_FONTS = ['Public Sans', 'Geist', 'Roboto', 'Figtree', 'Nunito', 'Manrope', 'Inter', 'Plus Jakarta Sans', 'Bricolage Grotesque', 'Outfit', 'Poppins', 'DM Sans'] as const
 export const UI_DEFAULT_COLORS: Record<UiColorAlias, string> = { primary: 'green', secondary: 'blue', success: 'green', info: 'blue', warning: 'yellow', error: 'red', neutral: 'slate' }
-export const DEFAULT_UI_THEME: UiThemePreferences = { version: 1, preset: 'default' }
+export const DEFAULT_UI_THEME: UiThemePreferences = { version: 1, preset: 'neon' }
 export const UI_SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
 const standardColors = tailwindColors as unknown as Record<string, Record<string, string> | string>
 // The Nuxt UI theme playground overrides Tailwind green with Nuxt's official ramp.
 export const UI_NUXT_GREEN = { 50: '#EFFDF5', 100: '#D9FBE8', 200: '#B3F5D1', 300: '#75EDAE', 400: '#00DC82', 500: '#00C16A', 600: '#00A155', 700: '#007F45', 800: '#016538', 900: '#0A5331', 950: '#052E16' } as const
 const presetPalettes = Object.assign({}, ...presets.map(preset => preset.doc.palettes ?? {})) as NonNullable<ThemeDoc['palettes']>
 export const UI_THEME_PALETTES = [...new Set([...Object.entries(standardColors).filter(([, value]) => typeof value === 'object' && value !== null && '500' in value).map(([name]) => name), ...Object.keys(presetPalettes)])]
-export const UI_NEUTRAL_PALETTES = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'mauve', 'olive', 'mist', 'taupe', 'cobalt-gray', 'carbon', 'saturated-mauve', 'parchment'].filter(name => UI_THEME_PALETTES.includes(name))
+export const UI_NEUTRAL_PALETTES = ['slate', 'gray', 'zinc', 'neutral', 'stone', 'mauve', 'olive', 'mist', 'taupe', 'neon-ink', 'glass-gray'].filter(name => UI_THEME_PALETTES.includes(name))
 const object = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
 export function normalizeUiTheme(value: unknown): UiThemePreferences {
   const source = object(value)
-  const preset = UI_PRESET_IDS.includes(source.preset as UiThemePresetId) ? source.preset as UiThemePresetId : 'default'
+  const preset = UI_PRESET_IDS.includes(source.preset as UiThemePresetId) ? source.preset as UiThemePresetId : 'neon'
   const result: UiThemePreferences = { version: 1, preset }
   const colors = object(source.colors)
   const normalized: Partial<Record<UiColorAlias, string>> = {}

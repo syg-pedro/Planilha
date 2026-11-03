@@ -1,0 +1,33 @@
+:root[data-ui-preset="neon"] ::selection { background: color-mix(in srgb, var(--ui-secondary) 35%, transparent); }
+:root[data-ui-preset="neon"] .sheet__table td.is-cur { outline-color: var(--ui-secondary); background: color-mix(in srgb, var(--ui-secondary) 10%, transparent); }
+:root[data-ui-preset="neon"] .sheet__table td.is-today { box-shadow: inset 3px 0 0 var(--ui-secondary); color: var(--ui-secondary); }
+:root[data-ui-preset="neon"] .sheet__table td.is-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:root[data-ui-preset="glass"] {
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  --glass-rim: rgb(255 255 255 / 0.55);
+  --glass-drop: rgb(40 50 80 / 0.12);
+  --glass-wall: radial-gradient(900px 600px at 0% 0%, #B9E8CF, transparent 60%), radial-gradient(800px 600px at 100% 10%, #C9D8FF, transparent 60%), radial-gradient(700px 500px at 60% 100%, #F4D6E8, transparent 60%), var(--ui-color-neutral-100);
+}
+:root[data-ui-preset="glass"].dark {
+  --glass-bg: rgb(40 42 52 / 0.5);
+  --glass-highlight: rgb(255 255 255 / 0.18);
+  --glass-rim: rgb(255 255 255 / 0.1);
+  --glass-drop: rgb(0 0 0 / 0.4);
+  --glass-wall: radial-gradient(900px 600px at 0% 0%, #123A2A, transparent 60%), radial-gradient(800px 600px at 100% 10%, #17264D, transparent 60%), radial-gradient(700px 500px at 60% 100%, #3A1830, transparent 60%), var(--ui-color-neutral-950);
+}
+:root[data-ui-preset="glass"] body { background: var(--glass-wall) fixed; }
+:root[data-ui-preset="glass"] .app-shell { background: transparent; }
+:root[data-ui-preset="glass"] :is([id$="-sidebar-navigation"], .app-header, .app-mobile-bar) {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-rim), 0 8px 32px var(--glass-drop);
+  border-color: transparent;
+}
+:root[data-ui-preset="glass"] .sheet__table td.is-cur { outline-color: var(--ui-secondary); border-radius: 6px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-ui-preset="glass"] :is([id$="-sidebar-navigation"], .app-header, .app-mobile-bar) { background: var(--ui-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
