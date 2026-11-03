@@ -651,7 +651,7 @@ const AlertasScreen = () => {
 const DesignSystemScreen = () => (
   <div style={{ display:'flex', flexDirection:'column', gap:20 }}>
     <div>
-      <h2 style={{ fontSize:18, fontWeight:800, color:'var(--text)', marginBottom:4 }}>Design System — Financeiro Familiar v2</h2>
+      <h2 style={{ fontSize:18, fontWeight:800, color:'var(--text)', marginBottom:4 }}>Design System — Planilha v2</h2>
       <p style={{ fontSize:13, color:'var(--text3)' }}>Referência de componentes, tokens de cor, tipografia e espaçamento.</p>
     </div>
 
@@ -679,7 +679,7 @@ const DesignSystemScreen = () => (
     {/* Typography */}
     <Panel title="Tipografia — Plus Jakarta Sans">
       {[
-        {label:'Display / 800 / 28px', fontSize:28, fontWeight:800, text:'Financeiro Familiar'},
+        {label:'Display / 800 / 28px', fontSize:28, fontWeight:800, text:'Planilha'},
         {label:'H1 / 700 / 22px',      fontSize:22, fontWeight:700, text:'Dashboard mensal'},
         {label:'H2 / 700 / 18px',      fontSize:18, fontWeight:700, text:'Orçamentos do mês'},
         {label:'H3 / 700 / 15px',      fontSize:15, fontWeight:700, text:'Cartão Nubank'},

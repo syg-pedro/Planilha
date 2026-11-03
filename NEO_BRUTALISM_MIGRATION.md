@@ -4,7 +4,7 @@ Branch de implementação: `feat/neo-brutalism-ui`
 
 ## Objetivo
 
-Aplicar uma linguagem neo-brutalista funcional a todas as superfícies do Financeiro Familiar sem alterar regras financeiras, contratos de API ou dados persistidos. Os temas existentes continuam disponíveis como paletas; a estrutura visual é compartilhada por todos eles.
+Aplicar uma linguagem neo-brutalista funcional a todas as superfícies do Planilha sem alterar regras financeiras, contratos de API ou dados persistidos. Os temas existentes continuam disponíveis como paletas; a estrutura visual é compartilhada por todos eles.
 
 ## Diagnóstico inicial
 

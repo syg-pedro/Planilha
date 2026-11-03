@@ -30,7 +30,7 @@ jobs:
     env:
       ANDROID_VERSION_NAME: ${{ inputs.version }}
       ANDROID_VERSION_CODE: ${{ inputs.version_code }}
-      ANDROID_KEYSTORE_FILE: keystore/financeiro-familiar-release.jks
+      ANDROID_KEYSTORE_FILE: keystore/planilha-release.jks
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -55,7 +55,7 @@ jobs:
       - name: Restaurar a chave de assinatura
         run: |
           mkdir -p android/keystore
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/keystore/financeiro-familiar-release.jks
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/keystore/planilha-release.jks
 
       - name: Instalar dependências
         run: npm ci
@@ -74,8 +74,8 @@ jobs:
       - name: Preparar artefato
         run: |
           mkdir -p release
-          cp android/app/build/outputs/apk/release/app-release.apk "release/Financeiro-Familiar-v${{ inputs.version }}.apk"
-          sha256sum "release/Financeiro-Familiar-v${{ inputs.version }}.apk" > "release/Financeiro-Familiar-v${{ inputs.version }}.apk.sha256"
+          cp android/app/build/outputs/apk/release/app-release.apk "release/Planilha-v${{ inputs.version }}.apk"
+          sha256sum "release/Planilha-v${{ inputs.version }}.apk" > "release/Planilha-v${{ inputs.version }}.apk.sha256"
 
       - name: Disponibilizar APK assinado
         uses: actions/upload-artifact@v4
@@ -89,6 +89,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ inputs.version }}
-          name: Financeiro Familiar v${{ inputs.version }}
+          name: Planilha v${{ inputs.version }}
           body: ${{ inputs.release_notes }}
-          files: release/Financeiro-Familiar-v${{ inputs.version }}.apk
+          files: release/Planilha-v${{ inputs.version }}.apk

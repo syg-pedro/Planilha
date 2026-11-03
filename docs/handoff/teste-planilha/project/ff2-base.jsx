@@ -1,4 +1,4 @@
-// ff2-base.jsx — Base UI components for Financeiro Familiar v2
+// ff2-base.jsx — Base UI components for Planilha v2
 // Exports to window: Icon, Btn, Badge, Panel, Field, Input, Select, Textarea,
 // Checkbox, Modal, KpiCard, ProgressBar, MiniSparkline, DonutRing, BarChart
 
