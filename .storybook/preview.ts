@@ -9,6 +9,9 @@ import { uiThemeCss } from '../shared/uiTheme'
 
 setup((app) => {
   app.use(ui)
+  document.documentElement.dataset.uiPreset = 'default'
+  document.documentElement.toggleAttribute('data-glass-brand', true)
+  document.documentElement.toggleAttribute('data-glass-neutral', true)
   let theme = document.getElementById('storybook-ui-theme')
   if (!theme) {
     theme = document.createElement('style')

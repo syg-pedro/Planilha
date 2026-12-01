@@ -7,6 +7,7 @@
 @import '../../design-system/styles/motion.css';
 @import '../../design-system/styles/density.css';
 @import '../../design-system/styles/nuxt-ui.css';
+@import '../../design-system/styles/liquid-glass.css';
 
 @theme static {
   --font-sans: 'Public Sans', sans-serif;

@@ -1,0 +1,99 @@
+/* Material tokens use the active Nuxt UI palette, including custom household themes. */
+:root {
+  --glass-chart-income: var(--ui-primary);
+  --glass-chart-expense: color-mix(in srgb,var(--ui-primary) 50%,var(--ui-bg));
+  --glass-tint: 61%;
+  --glass-blur: 15px;
+  --glass-card-radius: calc(1rem + 1.5 * var(--ui-radius));
+  --glass-ink: #f5fffc;
+  --glass-deep: #063036;
+  --glass-highlight: rgb(255 255 255 / .84);
+  --glass-reflect: rgb(255 255 255 / .32);
+  --glass-edge: color-mix(in srgb, var(--ui-text) 18%, transparent);
+  --glass-shadow: inset 0 1.5px 1px var(--glass-highlight), inset 0 -1px 2px var(--glass-edge), 0 5px 16px -10px var(--ui-text-muted);
+  --glass-canvas: color-mix(in srgb, var(--ui-primary) 5%, var(--ui-bg-muted));
+  --glass-wallpaper: url('/material/vidro.webp');
+  --glass-wash: radial-gradient(ellipse at 4% 78%, color-mix(in srgb, var(--ui-primary) 10%, transparent), transparent 40%), var(--glass-canvas);
+}
+:root.dark { --glass-highlight: rgb(203 242 230 / .3); --glass-reflect: rgb(212 255 244 / .11); }
+:root[data-glass-brand]:not([data-custom-palette]) { --ui-primary: #116b5e; }
+:root.dark[data-glass-brand]:not([data-custom-palette]) { --ui-primary: #79dec5; }
+:root[data-glass-neutral]:not([data-custom-palette]) {
+  --ui-bg: #fbfdfc; --ui-bg-muted: #eef3f1; --ui-bg-elevated: #e5ede9; --ui-border: #d9e3df;
+  --ui-text-highlighted: #152e30; --ui-text: #294244; --ui-text-muted: #536768;
+}
+:root.dark[data-glass-neutral]:not([data-custom-palette]) {
+  --ui-bg: #192b29; --ui-bg-muted: #132320; --ui-bg-elevated: #253a36; --ui-border: #354a46;
+  --ui-text-highlighted: #eff8f5; --ui-text: #d7e6e1; --ui-text-muted: #aec1bb;
+}
+:root[data-glass-brand]:not(.dark,[data-custom-palette]) .bg-primary.text-inverted { color: var(--glass-ink); }
+body { background: var(--glass-wash); }
+.liquid-glass {
+  --glass-fill: var(--ui-bg);
+  background-color: var(--glass-fill);
+  background-image: radial-gradient(150px 75px at var(--glass-x,14%) var(--glass-y,0%), var(--glass-reflect), transparent);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    background-color: color-mix(in srgb, var(--glass-fill) var(--glass-opacity, var(--glass-tint)), transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.38);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.38);
+  }
+}
+/* WebKit retains the uniform glass when SVG backdrop displacement is unavailable. */
+@supports (backdrop-filter: url(#glass-capsula)) and (not (-webkit-touch-callout: none)) {
+  .app-mobile-bar { backdrop-filter: url(#glass-capsula) blur(var(--glass-blur)) saturate(1.38); }
+  .glass-chip { backdrop-filter: url(#glass-controle) blur(var(--glass-blur)) saturate(1.38); }
+}
+.finance-card,.ds-kpi-card,.ds-panel { border-radius: var(--glass-card-radius); }
+.finance-card { min-width: 0; }
+.finance-card-title { font-size: clamp(1rem, 1.35vw, 1.25rem); letter-spacing: -.025em; }
+.finance-button,.glass-chip { border-radius: var(--ds-radius-pill); }
+.finance-button { transition: background-color .18s, box-shadow .18s, scale .18s; }
+.finance-button:not(:disabled):active { scale: .97; }
+.finance-button.bg-primary { box-shadow: inset 0 1px 1px var(--glass-highlight), 0 2px 5px var(--glass-edge); }
+.glass-tabs { border-radius: var(--ds-radius-pill); }
+.glass-tabs [role='tab'],.glass-tab-indicator { border-radius: inherit; }
+.glass-tab-indicator { box-shadow: inset 0 1px 1px var(--glass-highlight); transition-timing-function: cubic-bezier(.22,1.2,.3,1); }
+.glass-popup,.glass-sheet { --glass-opacity: max(86%, var(--glass-tint)); border-radius: var(--glass-card-radius); }
+.glass-sheet { transform-origin: center bottom; }
+.glass-sheet[data-state='open'] { animation: glass-arrive .26s cubic-bezier(.18,.9,.28,1); }
+@keyframes glass-arrive { from { opacity: .4; transform: translateY(12px) scale(.975); } to { opacity: 1; transform: none; } }
+.glass-settings { display: grid; gap: 1rem; }
+.glass-settings [data-slot='root']:has([role='switch']) { min-height: 44px; align-items: center; }
+.glass-range { display: grid; gap: .25rem; font-size: .875rem; font-weight: 600; }
+.glass-range > span,.glass-range small { display: flex; justify-content: space-between; gap: .5rem; }
+.glass-range input { height: 44px; width: 100%; accent-color: var(--ui-primary); }
+.glass-range small { font-weight: normal; color: var(--ui-text-muted); }
+.glass-sample,.glass-hero,.auth-brand { background: var(--glass-deep) var(--glass-wallpaper) center / cover; color: var(--glass-ink); }
+.glass-sample { display: grid; place-items: center; min-height: 96px; border-radius: var(--glass-card-radius); background-position: 85% 45%; background-size: 165%; }
+.glass-chip { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding-inline: 1rem; font-size: .875rem; font-weight: 600; color: var(--ui-text-highlighted); }
+.glass-hero { border-radius: calc(var(--glass-card-radius) + 4px); padding: clamp(1.25rem,3vw,2.3rem); }
+.glass-hero__label { display: flex; align-items: center; gap: .55rem; font-size: .72rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; }
+.glass-hero__value { display: block; font-size: clamp(2.35rem,4.8vw,4.5rem); font-weight: 550; line-height: 1.13; letter-spacing: -.048em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; margin-block: .45rem 1.05rem; }
+.glass-hero__stats { display: flex; flex-wrap: wrap; gap: 1rem; }
+.glass-hero__stats > div + div { border-inline-start: 1px solid rgb(245 255 252 / .35); padding-inline-start: 1rem; }
+.glass-hero__stats dt { font-size: .78rem; }
+.glass-hero__stats dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.glass-hero__period .month-picker__trigger { --glass-fill: var(--glass-deep); color: var(--glass-ink); }
+.auth-page { padding: max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left)); }
+.auth-brand { display: flex; align-items: center; gap: .75rem; min-height: 108px; padding: 1.5rem; font-size: 1.5rem; font-weight: 650; letter-spacing: -.035em; }
+.auth-brand img { width: 38px; border-radius: 11px; }
+.auth-page h1 { font-size: 1.6rem; letter-spacing: -.035em; }
+.glass-sheet [data-slot='close'] { min-width: 44px; min-height: 44px; }
+@media (max-width:767px) {
+  .glass-hero { background-image: linear-gradient(90deg, var(--glass-deep), transparent 90%), var(--glass-wallpaper); background-position: 58% center; }
+  .finance-control,.finance-button,.glass-tabs [role='tab'] { min-height: 44px; }
+  .finance-button:has(> [data-slot='leadingIcon']:only-child) { min-width: 44px; }
+  .glass-sheet.base-modal:not(.base-modal--dialog) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+}
+:root[data-solid-glass] .liquid-glass { background: var(--glass-fill,var(--ui-bg)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root .liquid-glass { background: var(--glass-fill,var(--ui-bg)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+:root[data-still-glass] *, :root[data-still-glass] *::before, :root[data-still-glass] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-sheet,.finance-button,.glass-tab-indicator,.app-mobile-lens,.app-mobile-bar { animation: none !important; transition: none !important; }
+}

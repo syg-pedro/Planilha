@@ -1,7 +1,14 @@
 <template>
 <div class="space-y-4">
-    <header><h2 class="text-base font-semibold text-highlighted">Contas e cartões</h2><p class="mt-1 text-xs text-muted">Limites e compromissos estimados pelos lançamentos cadastrados, inclusive parcelas futuras. Não é uma consulta ao banco.</p></header>
-    <UCard variant="subtle"><div class="flex flex-wrap items-center justify-between gap-4"><div><p class="text-xs text-muted">Uso total dos cartões</p><p class="mt-1 text-lg font-semibold tabular-nums text-highlighted">{{ fmt(totalPending) }} <span class="text-sm font-normal text-muted">/ {{ fmt(totalLimit) }}</span></p><p class="mt-1 text-xs text-muted">{{ plural(activeAccountCount, 'conta ativa', 'contas ativas') }} · {{ totalUsagePercent.toFixed(0) }}% do limite</p></div><BaseButton @click="openNew"><BaseIcon name="plus" :size="14" /> Nova conta</BaseButton></div><UProgress class="mt-4" :model-value="totalUsagePercent" :max="100" :color="totalUsagePercent >= 90 ? 'error' : 'primary'" size="sm" aria-label="Uso do limite total dos cartões" /></UCard>
+    <section class="glass-hero" aria-label="Resumo dos cartões">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="glass-hero__label"><UIcon name="i-lucide-wallet-cards" />Uso total dos cartões</h2>
+        <BaseButton class="glass-chip liquid-glass" variant="secondary" @click="openNew"><BaseIcon name="plus" :size="16" /> Nova conta</BaseButton>
+      </div>
+      <p class="glass-hero__value">{{ fmt(totalPending) }}</p>
+      <dl class="glass-hero__stats"><div><dt>Limite total</dt><dd>{{ fmt(totalLimit) }}</dd></div><div><dt>Limite utilizado</dt><dd>{{ totalUsagePercent.toFixed(0) }}%</dd></div></dl>
+    </section>
+    <p class="text-sm text-muted">{{ plural(activeAccountCount, 'conta ativa', 'contas ativas') }} · Limites e compromissos estimados pelos lançamentos cadastrados, inclusive parcelas futuras.</p>
     <section v-if="creditCards.length" class="space-y-3"><h3 class="text-sm font-medium text-highlighted">Cartões de crédito</h3><div class="grid gap-3 md:grid-cols-2">
       <UCard v-for="card in creditCards" :key="card.id" class="min-w-0" :title="card.name" :description="card.owner || 'Sem titular'">
         <div class="flex items-center justify-between gap-3"><span class="text-xs text-muted">{{ cardLast4(card) ? `Final ${cardLast4(card)}` : '' }}</span><BaseButton variant="ghost" size="sm" :aria-label="`Editar ${card.name}`" @click="openEdit(card)"><BaseIcon name="edit" :size="15" /> Editar</BaseButton></div>

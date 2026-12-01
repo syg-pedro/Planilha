@@ -1,13 +1,20 @@
 <template>
 <div class="space-y-4">
-    <header class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-semibold text-highlighted">Resumo de {{ currentMonthLabel }}</h2><p class="mt-1 text-xs text-muted">Valores cadastrados por {{ store.settings.periodMode === 'competence' ? 'competência' : 'vencimento' }}. Sobra prevista não é saldo bancário.</p></div><BaseButton variant="ghost" @click="$emit('navigate', 'planilha')">Abrir Planilha →</BaseButton></header>
-    <section v-if="widgetOn('kpis')" class="months" aria-label="Sobra dos próximos meses">
-      <div v-for="month in nextMonths" :key="month.key" class="months__item">
-        <p class="text-xs text-muted">{{ month.label }}</p>
-        <p class="months__net tabular-nums" :class="month.net < 0 ? 'text-error' : 'text-success'">{{ month.net < 0 ? 'Falta' : 'Sobra' }} {{ fmt(Math.abs(month.net)) }}</p>
-        <p class="text-xs tabular-nums text-muted">{{ fmt(month.income) }} entram · {{ fmt(month.expense) }} saem</p>
+    <section v-if="widgetOn('kpis')" class="glass-hero" aria-label="Previsão do mês">
+      <div class="summary-heading">
+        <h2 class="glass-hero__label"><UIcon name="i-lucide-trending-up" />{{ selectedKpis.net < 0 ? 'Falta prevista' : 'Sobra prevista' }}</h2>
+        <BaseMonthPicker v-model="selectedMonth" class="glass-hero__period" />
       </div>
+      <p class="glass-hero__value">{{ fmt(Math.abs(selectedKpis.net)) }}</p>
+      <dl class="glass-hero__stats">
+        <div><dt>Receitas</dt><dd>{{ fmt(selectedKpis.totalIncome) }}</dd></div>
+        <div><dt>Despesas</dt><dd>{{ fmt(selectedKpis.totalExpense) }}</dd></div>
+      </dl>
     </section>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-xs text-muted">Valores por {{ store.settings.periodMode === 'competence' ? 'competência' : 'vencimento' }}. Sobra prevista não é saldo bancário.</p>
+      <BaseButton variant="ghost" @click="$emit('navigate', 'planilha')">Abrir Planilha →</BaseButton>
+    </div>
     <UAlert
       v-if="overdueEntries.length"
       color="error"
@@ -16,7 +23,7 @@
       :title="overdueTitle"
       :actions="[{ label: 'Ver vencidas', color: 'neutral', variant: 'outline', to: overdueLink }]"
     />
-    <div class="grid gap-4 xl:grid-cols-2">
+    <div class="grid gap-4 lg:grid-cols-2">
       <UCard :ui="{ body: 'p-0 sm:p-0' }" class="min-w-0" title="Vence nos próximos 14 dias" :description="upcomingDescription">
         <BaseEmptyState v-if="!upcomingEntries.length" icon="check" title="Nada vencendo" body="Nenhuma conta pendente vence nos próximos 14 dias." />
         <div v-for="item in upcomingEntries.slice(0, 8)" :key="item.id" class="flex min-h-14 items-center gap-3 border-b border-default px-4 py-2 text-sm last:border-0">
@@ -29,10 +36,19 @@
         </div>
         <template v-if="upcomingEntries.length > 8" #footer><NuxtLink :to="linkTo('planilha', { status: 'pending', view: 'list' })" class="text-sm text-primary">Ver todas na Planilha →</NuxtLink></template>
       </UCard>
-      <UCard v-if="widgetOn('cashflow')" title="Fluxo de caixa" description="Últimos 6 meses · receitas e despesas cadastradas" class="min-w-0">
-        <BaseEmptyState v-if="!cashflowData.some(item => item.income || item.expense)" icon="reports" title="Sem dados" body="Sem lançamentos nos últimos 6 meses." /><BaseBarChart v-else :data="cashflowData" :height="160" :currency="store.settings.currency || 'BRL'" />
+      <UCard v-if="widgetOn('cashflow')" title="Fluxo de caixa" description="Últimos 6 meses · receitas e despesas cadastradas" class="min-w-0 lg:order-first">
+        <BaseEmptyState v-if="!cashflowData.some(item => item.income || item.expense)" icon="reports" title="Sem dados" body="Sem lançamentos nos últimos 6 meses." /><BaseBarChart v-else :data="cashflowData" :height="170" show-legend color-income="var(--glass-chart-income)" color-expense="var(--glass-chart-expense)" :currency="store.settings.currency || 'BRL'" />
       </UCard>
     </div>
+    <UCard v-if="widgetOn('kpis')" title="Próximos meses" description="Sobra prevista por mês">
+      <div class="months">
+      <div v-for="month in nextMonths" :key="month.key" class="months__item">
+        <p class="text-xs text-muted">{{ month.label }}</p>
+        <p class="months__net tabular-nums" :class="month.net < 0 ? 'text-error' : 'text-success'">{{ month.net < 0 ? 'Falta' : 'Sobra' }} {{ fmt(Math.abs(month.net)) }}</p>
+        <p class="text-xs tabular-nums text-muted">{{ fmt(month.income) }} entram · {{ fmt(month.expense) }} saem</p>
+      </div>
+      </div>
+    </UCard>
     <UCard v-if="widgetOn('upcoming')" title="Pendente por quinzena" description="Vencimentos deste mês; benefícios e itens fora do cálculo não entram.">
       <dl class="cycles">
         <div v-for="cycle in cycles" :key="cycle.label">
@@ -68,8 +84,13 @@ const MONTH_NAMES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'
 const today = financialToday(store.settings.timezone)
 const currentMKey = today.slice(0, 7)
 const calendarNow = new Date(`${currentMKey}-01T12:00:00Z`)
-const currentMonthLabel = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${currentMKey}-01T12:00:00Z`))
+const selectedMonth = ref(currentMKey)
 const cashEntries = computed(() => excludeBenefitEntries(store.entries, store.accounts))
+
+const selectedKpis = computed(() => computeKpis(
+  cashEntries.value.filter(entry => matrixDate(entry, store.settings.periodMode).startsWith(selectedMonth.value)),
+  store.accounts,
+))
 
 // ── Fluxo de caixa (últimos 6 meses) ─────────────────────────
 const cashflowData = computed(() => {
@@ -162,8 +183,9 @@ async function pay(id: string) {
 
 <style scoped>
 .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-3); }
-.months__item { padding: var(--ds-space-4) var(--ds-space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.months__item:first-child { border-color: var(--border-strong); }
+.summary-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.months__item { padding-inline: var(--ds-space-4); border-inline-start: 1px solid var(--border); }
+.months__item:first-child { border: 0; }
 .months__item p:first-child::first-letter { text-transform: uppercase; }
 .months__item p { margin: 0; }
 .months__net { margin: 2px 0 !important; font-size: 1.25rem; font-weight: 700; }
@@ -171,6 +193,6 @@ async function pay(id: string) {
 .cycles dd { margin: 0; }
 .cycles__value { font-size: 1.125rem; font-weight: 600; }
 @media (max-width: 640px) {
-  .months { grid-template-columns: 1fr; }
+  .months { grid-template-columns: repeat(auto-fit,minmax(9rem,1fr)); }
 }
 </style>

@@ -1,5 +1,6 @@
 <template>
   <main class="error-page">
+    <img src="/brand/planilha-icon.svg" alt="Planilha" class="size-12 rounded-xl" />
     <p class="error-page__code">{{ error?.statusCode ?? 'Erro' }}</p>
     <h1>{{ notFound ? 'Página não encontrada' : 'Algo deu errado' }}</h1>
     <p>
@@ -36,7 +37,7 @@ const goHome = () => {
   margin: 0 auto;
   padding: var(--ds-space-9) var(--ds-space-6);
   color: var(--text);
-  background: var(--bg);
+  background: transparent;
 }
 .error-page h1 { margin: 0; font-size: 1.5rem; text-wrap: balance; }
 .error-page p { margin: 0; color: var(--text2); }

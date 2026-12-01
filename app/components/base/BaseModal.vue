@@ -73,7 +73,7 @@ const contentProps = computed(() => ({
   },
 }))
 const modalUi = computed(() => ({
-  content: `base-modal base-modal--${props.mode}`,
+  content: `liquid-glass glass-sheet base-modal base-modal--${props.mode}`,
   header: 'base-modal__header shrink-0',
   wrapper: 'min-w-0 pe-8',
   body: 'base-modal__body',
@@ -172,7 +172,7 @@ defineExpose({ focusFirst })
   border-bottom-right-radius: 0;
 }
 @media (max-width: 767px) {
-  .base-modal--sheet {
+  .base-modal--sheet, .base-modal--auto {
     top: calc(
       var(--base-modal-viewport-top, 0px) +
         var(--base-modal-viewport-height, 100dvh)
@@ -190,6 +190,10 @@ defineExpose({ focusFirst })
   }
   .base-modal__footer {
     padding-bottom: max(var(--ds-space-5), env(safe-area-inset-bottom, 0px));
+  }
+  .base-modal__body:last-child { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .base-modal__body, .base-modal__header, .base-modal__footer {
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 }
 </style>

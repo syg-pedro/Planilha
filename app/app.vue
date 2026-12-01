@@ -1,6 +1,7 @@
 <template>
   <UApp :locale="pt_br" :toaster="{ position: 'top-right' }">
     <NuxtPwaManifest />
+    <BaseGlassFilters />
     <main v-if="!appReady" class="app-loading" aria-busy="true" aria-live="polite">
       <UCard class="w-full max-w-xs text-center" :ui="{ body: 'space-y-4 p-6' }">
         <UIcon name="i-lucide-table-2" class="size-8 text-primary" />

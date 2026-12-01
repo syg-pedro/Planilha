@@ -198,6 +198,7 @@ export const useFinanceStore = defineStore('finance', () => {
     for (const v of CUSTOM_VARS) root.style.removeProperty(v)
 
     settings.value.themeMode = normalizeThemeMode(settings.value.themeMode)
+    root.toggleAttribute('data-custom-palette', settings.value.themeMode === 'custom')
 
     if (settings.value.themeMode === 'custom') {
       const c = settings.value.colorTokens

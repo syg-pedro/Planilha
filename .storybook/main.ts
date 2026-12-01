@@ -1,3 +1,4 @@
+import { glassComponentTheme } from '../app/design-system/componentTheme'
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import { fileURLToPath } from 'node:url'
 
@@ -15,7 +16,7 @@ const config: StorybookConfig = {
 
     return mergeConfig(config, {
       resolve: { alias: { '#shared': fileURLToPath(new URL('../shared', import.meta.url)) } },
-      plugins: [vue(), ui({ dts: false, components: { dirs: ['app/components/base'] }, ui: { colors: { primary: 'green', neutral: 'slate' } }, icon: { clientBundle: { icons: ['i-lucide-dollar-sign', 'i-lucide-grid-2x2', 'i-lucide-credit-card', 'i-lucide-chart-no-axes-combined', 'i-lucide-arrow-down', 'i-lucide-arrow-up'] } } })]
+      plugins: [vue(), ui({ dts: false, components: { dirs: ['app/components/base'] }, ui: { ...glassComponentTheme, colors: { primary: 'green', neutral: 'slate' } }, icon: { clientBundle: { icons: ['i-lucide-dollar-sign', 'i-lucide-grid-2x2', 'i-lucide-credit-card', 'i-lucide-chart-no-axes-combined', 'i-lucide-arrow-down', 'i-lucide-arrow-up'] } } })]
     })
   },
   docs: {

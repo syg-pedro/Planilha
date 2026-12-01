@@ -6,11 +6,11 @@
     :categories="categories"
     :height="height"
     :format="formatValue"
-    :legend="false"
+    :legend="showLegend"
     :y-axis="false"
     :grid="false"
     :ui="{ base: 'transition-none' }"
-    aria-label="Receitas e despesas por mês"
+    aria-label="Receitas e despesas por mÃªs"
   />
 </template>
 <script setup lang="ts">
@@ -24,6 +24,7 @@ interface BarDataPoint {
 const props = withDefaults(
   defineProps<{
     data: BarDataPoint[]
+    showLegend?: boolean
     height?: number
     colorIncome?: string
     colorExpense?: string

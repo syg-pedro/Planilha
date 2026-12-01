@@ -3,7 +3,7 @@
     <a class="app-skip-link" href="#main-content">Ir para o conteúdo</a>
     <UDashboardSidebar v-if="!isMobile" id="navigation" v-model:collapsed="collapsed" collapsible :default-size="216" :min-size="216" :max-size="280" :collapsed-size="64" :toggle="false" :ui="sidebarUi" aria-label="Menu principal">
       <template #header>
-        <UButton :to="linkTo('planilha')" icon="i-lucide-grid-2x2" :label="collapsed ? undefined : 'Planilha'" :square="collapsed" color="primary" variant="link" size="lg" aria-label="Planilha, página principal" class="w-full justify-start" />
+        <NuxtLink :to="linkTo('planilha')" aria-label="Planilha, página principal" class="app-brand"><img src="/brand/planilha-icon.svg" alt="" /><span v-if="!collapsed">Planilha</span></NuxtLink>
       </template>
       <UNavigationMenu :items="primaryMenu" :collapsed="collapsed" tooltip orientation="vertical" as="nav" aria-label="Principal" :ui="navigationUi">
         <template #list-trailing>
@@ -21,28 +21,38 @@
       </template>
     </UDashboardSidebar>
 
-    <UDashboardPanel id="workspace" :ui="{ root: 'min-h-0 h-full flex-1', body: 'min-h-0 gap-0 p-0 sm:p-0 overflow-y-auto' }">
+    <UDashboardPanel id="workspace" :ui="{ root: 'min-h-0 h-full flex-1', body: 'app-scroll-body min-h-0 gap-0 p-0 sm:p-0 overflow-y-auto' }">
       <template #header>
         <header ref="headerElement" class="app-header">
-          <UDashboardNavbar :title="currentItemLabel" :toggle="false" :ui="{ root: 'h-12 px-3 sm:px-4 gap-2', title: 'text-base' }">
+          <UDashboardNavbar :toggle="false" :ui="{ root: 'app-navbar' }">
+            <template #left><div class="app-context"><img v-if="isMobile" src="/brand/planilha-icon.svg" alt="" />Finanças da família</div></template>
             <template #right>
-              <UButton :to="linkTo('alerts')" icon="i-lucide-bell" color="neutral" variant="ghost" :aria-label="alertCount ? `Alertas: ${alertCount} ativo(s)` : 'Alertas'" title="Alertas" class="app-header-action relative">
+              <UButton icon="i-lucide-sliders-horizontal" color="neutral" variant="ghost" aria-label="Aparência do vidro" title="Aparência do vidro" class="app-header-action liquid-glass" @click="appearanceOpen = true" />
+              <UButton :to="linkTo('alerts')" icon="i-lucide-bell" color="neutral" variant="ghost" :aria-label="alertCount ? `Alertas: ${alertCount} ativo(s)` : 'Alertas'" title="Alertas" class="app-header-action liquid-glass relative">
                 <template v-if="alertCount" #trailing><UBadge :label="alertCount > 99 ? '99+' : alertCount" color="error" size="sm" class="absolute -top-0.5 -end-0.5 min-w-4 justify-center px-1" /></template>
               </UButton>
-              <UButton icon="i-lucide-circle-help" color="neutral" variant="ghost" title="Ajuda desta tela" aria-label="Ajuda desta tela" class="app-header-action" @click="helpMenuOpen = true" />
+              <UButton icon="i-lucide-circle-help" color="neutral" variant="ghost" title="Ajuda desta tela" aria-label="Ajuda desta tela" class="app-header-action liquid-glass" @click="helpMenuOpen = true" />
             </template>
           </UDashboardNavbar>
         </header>
       </template>
       <template #body>
-        <main id="main-content" class="app-content" :class="{ 'app-content--planilha': activeScreen === 'planilha' }" tabindex="-1"><slot /></main>
+        <main id="main-content" class="app-content" :class="{ 'app-content--planilha': activeScreen === 'planilha' }" tabindex="-1">
+          <div class="app-page-title"><h1>{{ currentItemLabel }}</h1><UButton v-if="activeScreen === 'dashboard'" :to="linkTo('planilha', { new: '1' })" class="glass-primary" icon="i-lucide-plus">Novo lançamento</UButton></div>
+          <slot />
+        </main>
       </template>
     </UDashboardPanel>
 
-    <div v-if="isMobile && !keyboardOpen" ref="bottomNavigationElement" class="app-mobile-bar">
+    <div v-if="isMobile && !keyboardOpen" ref="bottomNavigationElement" class="app-mobile-bar liquid-glass" :class="{ 'app-mobile-bar--compact': dockCompact }" :style="{ '--dock-index': dockIndex }">
+      <span aria-hidden="true" class="app-mobile-lens" />
       <UNavigationMenu :items="bottomMenu" orientation="horizontal" as="nav" aria-label="Principal" :ui="bottomNavigationUi" />
     </div>
 
+    <BaseModal :open="appearanceOpen" title="Aparência do vidro" @close="appearanceOpen = false">
+      <GlassAppearanceControls />
+      <UButton :to="linkTo('config')" class="mt-4" variant="link" @click="appearanceOpen = false">Modos claro e escuro</UButton>
+    </BaseModal>
     <BaseModal :open="moreOpen" title="Mais" subtitle="Ferramentas e preferências" @close="moreOpen = false">
       <UNavigationMenu :items="mobileMoreMenu" orientation="vertical" as="nav" aria-label="Mais ferramentas" :ui="{ ...navigationUi, link: 'min-h-11 px-3 py-2 text-sm' }" />
       <USeparator class="my-3" />
@@ -78,6 +88,20 @@ const isNativePlatform = Capacitor.isNativePlatform()
 const collapsed = ref(false)
 const secondaryOpen = ref(false)
 const moreOpen = ref(false)
+const appearanceOpen = ref(false)
+const dockCompact = ref(false)
+let lastScroll = 0
+const dockIndex = computed(() => {
+  const index = BOTTOM_NAV_ITEMS.findIndex(item => item.id === activeScreen.value)
+  return moreOpen.value || index < 0 ? 3 : index
+})
+function trackContentScroll(event: Event) {
+  const target = event.target
+  if (!isMobile.value || !(target instanceof HTMLElement) || !target.classList.contains('app-scroll-body')) return
+  if (Math.abs(target.scrollTop - lastScroll) < 12 && target.scrollTop > 0) return
+  dockCompact.value = target.scrollTop > 80 && target.scrollTop > lastScroll
+  lastScroll = target.scrollTop
+}
 const helpMenuOpen = ref(false)
 const isMobile = ref(isNativePlatform)
 const keyboardOpen = ref(false)
@@ -94,11 +118,11 @@ const icons: Record<string, string> = {
   alerts: 'i-lucide-bell', settings: 'i-lucide-settings', sparkle: 'i-lucide-sparkles', help: 'i-lucide-circle-help', refresh: 'i-lucide-refresh-cw',
 }
 const navigationUi = { root: 'w-full', link: 'min-h-10 px-3 py-2 text-sm', linkLeadingIcon: 'size-4.5', linkLabel: 'text-sm' }
-const sidebarUi = { root: 'flex min-h-0 h-full bg-default', header: 'h-12 px-2', body: 'gap-2 px-2 py-3', footer: 'flex-col items-stretch border-t border-default px-2 py-2' }
+const sidebarUi = { root: 'app-sidebar liquid-glass flex min-h-0', header: 'px-3', body: 'gap-2 px-2 py-3', footer: 'flex-col items-stretch border-t border-default px-2 py-2' }
 const bottomNavigationUi = {
   root: 'h-full w-full gap-0 [&>div]:w-full', list: 'grid grid-cols-4 w-full h-full gap-0', item: 'p-0 min-w-0',
   link: 'h-14 min-h-14 w-full flex-col justify-center gap-1 px-1 py-1',
-  linkLeadingIcon: 'size-5', linkLabel: 'text-[11px] leading-3', viewportWrapper: 'hidden',
+  linkLeadingIcon: 'size-5', linkLabel: 'app-dock-label text-[11px] leading-3', viewportWrapper: 'hidden',
 }
 const navigationItem = (item: { id: string; label: string; icon: string }): NavigationMenuItem => ({
   value: item.id, label: item.label, icon: icons[item.icon] ?? 'i-lucide-circle', to: linkTo(item.id), active: activeScreen.value === item.id,
@@ -121,7 +145,7 @@ watch(activeScreen, (screen) => {
 watch(legacyScreen, (screen) => {
   if (screen !== activeScreen.value && financeScreenForPath(route.path)) void goTo(screen)
 })
-watch(() => route.fullPath, () => { moreOpen.value = false; helpMenuOpen.value = false })
+watch(() => route.fullPath, () => { moreOpen.value = false; helpMenuOpen.value = false; appearanceOpen.value = false; dockCompact.value = false; lastScroll = 0 })
 watch(() => store.settings.themeMode, () => store.applyTheme(), { immediate: true })
 watch(collapsed, value => { if (value) secondaryOpen.value = false })
 const expandSidebar = () => { if (collapsed.value) collapsed.value = false }
@@ -145,7 +169,7 @@ const updateViewport = () => {
   previousViewportWidth = window.innerWidth
   keyboardOpen.value = isMobile.value && inputFocused && Math.max(window.innerHeight - viewportHeight, availableViewportHeight - viewportHeight) > 140
   const root = document.documentElement
-  const bottomHeight = isMobile.value && !keyboardOpen.value ? bottomNavigationElement.value?.getBoundingClientRect().height ?? 56 : 0
+  const bottomHeight = isMobile.value && !keyboardOpen.value ? window.innerHeight - (bottomNavigationElement.value?.getBoundingClientRect().top ?? window.innerHeight - 72) : 0
   root.style.setProperty('--app-bottom-offset', `${Math.ceil(bottomHeight)}px`)
   root.style.setProperty('--app-header-height', `${headerElement.value?.getBoundingClientRect().height ?? 48}px`)
   root.style.setProperty('--app-viewport-height', `${viewport?.height ?? window.innerHeight}px`)
@@ -154,6 +178,7 @@ watch([isMobile, keyboardOpen], () => void nextTick(updateViewport))
 const handleNativeBack = async () => {
   const backEvent = new Event('finance:back', { cancelable: true })
   if (!window.dispatchEvent(backEvent)) return
+  if (appearanceOpen.value) { appearanceOpen.value = false; return }
   if (helpMenuOpen.value) { helpMenuOpen.value = false; return }
   if (moreOpen.value) { moreOpen.value = false; return }
   if (keyboardOpen.value) { (document.activeElement as HTMLElement | null)?.blur(); return }
@@ -163,6 +188,7 @@ const handleNativeBack = async () => {
   else await App.minimizeApp()
 }
 onMounted(() => {
+  document.addEventListener('scroll', trackContentScroll, { capture: true, passive: true })
   mobileMediaQuery = window.matchMedia('(max-width: 767px)')
   updateViewport()
   window.addEventListener('resize', updateViewport)
@@ -175,6 +201,7 @@ onMounted(() => {
   if (isNativePlatform) void App.addListener('backButton', handleNativeBack).then(listener => { backButtonListener = listener })
 })
 onUnmounted(() => {
+  document.removeEventListener('scroll', trackContentScroll, true)
   window.removeEventListener('resize', updateViewport)
   window.removeEventListener('focusin', updateViewport)
   window.removeEventListener('focusout', updateViewport)
@@ -187,17 +214,34 @@ onUnmounted(() => {
 </script>
 
 <style>
-.app-shell { --app-content-gap: 16px; min-width: 0; background: var(--ui-bg); color: var(--ui-text); }
-html { scroll-padding-top: calc(var(--app-header-height, 48px) + 12px); }
-.app-skip-link { position: fixed; z-index: 1100; top: 8px; left: 8px; padding: 10px; transform: translateY(-180%); background: var(--ui-bg); color: var(--ui-text); outline: 2px solid var(--ui-primary); border-radius: var(--ui-radius); }
+.app-shell { --app-content-gap: clamp(18px, 2.4vw, 36px); background: var(--glass-wash); color: var(--ui-text); min-width: 0; }
+.app-sidebar { margin: 16px 0 16px 16px; border-radius: 26px; padding: 10px 4px; min-height: 0; }
+.app-brand,.app-context { display: flex; align-items: center; gap: 10px; }
+.app-brand { min-height: 48px; color: var(--ui-text-highlighted); font-size: 1.35rem; letter-spacing: -.04em; font-weight: 680; }
+.app-brand img { width: 34px; border-radius: 10px; }
+.app-context { color: var(--ui-text-muted); font-size: .83rem; font-weight: 600; }
+.app-context img { width: 29px; border-radius: 8px; }
+.app-sidebar nav [data-slot=link],.app-sidebar nav button { min-height: 44px; }
+.app-sidebar nav [aria-current=page]::before { border-radius: 16px; background: color-mix(in srgb,var(--ui-primary) 12%,var(--ui-bg)); box-shadow: inset 0 1px 1px var(--glass-highlight); }
+.app-skip-link { position: fixed; z-index: 1100; top: 8px; left: 8px; padding: 10px; transform: translateY(-180%); background: var(--ui-bg); outline: 2px solid var(--ui-primary); }
 .app-skip-link:focus { transform: none; }
-.app-header { flex-shrink: 0; padding-top: env(safe-area-inset-top, 0px); background: var(--ui-bg); }
-.app-header-action { width: 40px; height: 40px; justify-content: center; }
-.app-content { width: 100%; max-width: 1200px; margin: 0 auto; padding: var(--app-content-gap); outline: none; }
+.app-header { flex-shrink: 0; padding-top: env(safe-area-inset-top,0px); }
+.app-navbar { max-width: 1480px; height: auto; min-height: 64px; margin-inline: auto; border: none; padding: 8px var(--app-content-gap); }
+.app-header-action { width: 44px; height: 44px; border-radius: 50%; justify-content: center; }
+.app-content { width: 100%; max-width: 1480px; margin: 0 auto; padding: 8px var(--app-content-gap) var(--app-content-gap); outline: none; }
 .app-content--planilha { max-width: none; }
-.app-mobile-bar { position: fixed; z-index: 40; inset: auto 0 0; height: calc(56px + env(safe-area-inset-bottom, 0px)); padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--ui-bg); border-top: 1px solid var(--ui-border); }
-.app-shell--mobile { --app-content-gap: 10px; }
-.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset, 56px) + var(--app-content-gap)); padding-left: max(var(--app-content-gap), env(safe-area-inset-left, 0px)); padding-right: max(var(--app-content-gap), env(safe-area-inset-right, 0px)); }
-.app-shell--mobile .app-header { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-.app-shell--mobile .app-header-action { width: 44px; height: 44px; }
+.app-page-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 4px 20px; }
+.app-page-title h1 { margin: 0; color: var(--ui-text-highlighted); font-size: clamp(1.9rem,3.2vw,2.9rem); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
+.app-page-title .finance-button { min-height: 44px; padding-inline: 16px; }
+.app-mobile-bar { position: fixed; z-index: 40; inset-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 390px; margin-inline: auto; border-radius: 36px; padding: 4px; }
+.app-mobile-bar [data-slot=link] { position: relative; height: 52px; min-height: 52px; border-radius: 24px; }
+.app-mobile-bar [data-slot=link]::before { background: transparent; }
+.app-mobile-bar [data-slot=link]:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: -2px; }
+.app-mobile-lens { position: absolute; inset-block: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: inherit; background: color-mix(in srgb,var(--ui-primary) 12%,var(--ui-bg)); box-shadow: var(--glass-shadow); transform: translateX(calc(var(--dock-index) * 100%)); transition: transform .36s cubic-bezier(.22,1.22,.32,1); }
+.app-mobile-bar--compact [data-slot=link] { height: 48px; min-height: 48px; }
+.app-mobile-bar--compact .app-dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.app-shell--mobile { --app-content-gap: clamp(12px,4vw,22px); }
+.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset,76px) + var(--app-content-gap)); padding-inline: max(var(--app-content-gap),env(safe-area-inset-left)) max(var(--app-content-gap),env(safe-area-inset-right)); }
+.app-shell--mobile .app-header { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+@media (max-width: 380px) { .app-context { gap: 6px; font-size: .73rem; } .app-navbar { padding-inline: 8px; } .app-header-action { width: 44px; } }
 </style>

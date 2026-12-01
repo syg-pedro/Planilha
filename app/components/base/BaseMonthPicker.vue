@@ -13,8 +13,8 @@
         color="neutral"
         variant="outline"
         size="sm"
-        class="month-picker__trigger finance-control"
-        :aria-label="`${label || 'Mês'}: ${displayMonth}. Escolher mês`"
+        class="month-picker__trigger finance-control liquid-glass glass-chip"
+        :aria-label="`${label || 'MÃªs'}: ${displayMonth}. Escolher mÃªs`"
         >{{ displayMonth
         }}<template #trailing><BaseIcon name="calendar" :size="16" /></template
       ></UButton>
@@ -33,7 +33,7 @@
               type="number"
               :min="minYear"
               :max="maxYear"
-              aria-label="Ano do calendário"
+              aria-label="Ano do calendÃ¡rio"
               class="min-w-0 flex-1"
               :ui="{ base: 'finance-control text-center' }"
               @update:model-value="yearDraft = String($event ?? '')"
@@ -42,7 +42,7 @@
             /><UButton
               color="neutral"
               variant="ghost"
-              aria-label="Próximo ano"
+              aria-label="PrÃ³ximo ano"
               :disabled="browseYear >= maxYear"
               @click="browseYear++"
               ><BaseIcon name="chevron_right" :size="16"
@@ -71,7 +71,7 @@
             size="sm"
             :disabled="!isAllowed(currentMonth)"
             @click="choose(currentMonth)"
-            >Este mês</UButton
+            >Este mÃªs</UButton
           >
         </div>
       </template>
@@ -101,7 +101,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 const MONTHS = [
   'Janeiro',
   'Fevereiro',
-  'Março',
+  'MarÃ§o',
   'Abril',
   'Maio',
   'Junho',
@@ -119,14 +119,14 @@ const maxYear = computed(() => Number(props.max.slice(0, 4)))
 const displayMonth = computed(() =>
   /^\d{4}-(0[1-9]|1[0-2])$/.test(props.modelValue)
     ? `${MONTHS[Number(props.modelValue.slice(5, 7)) - 1]} de ${props.modelValue.slice(0, 4)}`
-    : 'Escolher mês',
+    : 'Escolher mÃªs',
 )
 const browseYear = ref(now.getFullYear())
 const yearDraft = ref(String(now.getFullYear()))
 const panel = ref<HTMLElement | null>(null)
 const open = ref(false)
 const contentProps = computed(() => ({
-  'aria-label': props.label ? `Escolher mês — ${props.label}` : 'Escolher mês',
+  'aria-label': props.label ? `Escolher mÃªs â€” ${props.label}` : 'Escolher mÃªs',
   onOpenAutoFocus: (event: Event) => {
     event.preventDefault()
     nextTick(() => {
