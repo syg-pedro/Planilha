@@ -3,16 +3,16 @@
     <div class="planilha-toolbar__period">
       <BaseButton
         variant="ghost"
-        aria-label="MÃªs anterior"
+        aria-label="Mês anterior"
         @click="query.month = shiftFinanceMonth(query.month, -1)"
-        >â€¹</BaseButton
+        >‹</BaseButton
       >
       <BaseMonthPicker v-model="query.month" @update:model-value="$emit('focusMonth', $event)" />
       <BaseButton
         variant="ghost"
-        aria-label="PrÃ³ximo mÃªs"
+        aria-label="Próximo mês"
         @click="query.month = shiftFinanceMonth(query.month, 1)"
-        >â€º</BaseButton
+        >›</BaseButton
       >
       <BaseButton
         variant="ghost"
@@ -22,25 +22,26 @@
       >
     </div>
     <BaseButton
+      v-if="!compact"
       variant="primary"
       class="planilha-toolbar__new"
-      :aria-label="`Novo lanÃ§amento em ${monthLabel}`"
+      :aria-label="`Novo lançamento em ${monthLabel}`"
       @click="$emit('create')"
-      ><span aria-hidden="true">ï¼‹</span><span class="planilha-toolbar__new-full">Novo lanÃ§amento</span
+      ><span aria-hidden="true">＋</span><span class="planilha-toolbar__new-full">Novo lançamento</span
       ><span class="planilha-toolbar__new-short">Novo</span></BaseButton
     >
     <div class="planilha-toolbar__break" />
-    <UTabs v-if="!compact" :model-value="query.presentation" :items="[{ label: 'Planilha', value: 'matrix' }, { label: 'Lista', value: 'list' }]" :content="false" class="planilha-toolbar__views" aria-label="ApresentaÃ§Ã£o da planilha" @update:model-value="query.presentation = $event as FinanceQuery['presentation']" />
+    <UTabs v-if="!compact" :model-value="query.presentation" :items="[{ label: 'Planilha', value: 'matrix' }, { label: 'Lista', value: 'list' }]" :content="false" class="planilha-toolbar__views" aria-label="Apresentação da planilha" @update:model-value="query.presentation = $event as FinanceQuery['presentation']" />
     <div v-if="!compact || searchOpen || query.search" class="planilha-toolbar__search">
       <BaseInput
         v-model="query.search"
         type="search"
         aria-label="Buscar na planilha"
-        placeholder="Buscar descriÃ§Ã£o ou contaâ€¦"
+        placeholder="Buscar descrição ou conta…"
       />
     </div>
     <div class="planilha-toolbar__range">
-      <BaseDropdown v-model="query.range" :options="rangeOptions" aria-label="PerÃ­odo visÃ­vel" />
+      <BaseDropdown v-model="query.range" :options="rangeOptions" aria-label="Período visível" />
     </div>
     <BaseButton
       variant="ghost"
@@ -117,14 +118,14 @@ const rangeOptions = computed(() =>
         { value: 'year', label: 'Anual' }
       ]
     : [
-        { value: 'month', label: 'Um mÃªs' },
+        { value: 'month', label: 'Um mês' },
         { value: 'quarter', label: 'Comparar 3 meses' },
-        { value: 'year', label: 'VisÃ£o anual' }
+        { value: 'year', label: 'Visão anual' }
       ]
 )
 const dateOptions = [
   { value: 'due_date', label: 'Vencimento / recebimento' },
-  { value: 'competence', label: 'CompetÃªncia' }
+  { value: 'competence', label: 'Competência' }
 ]
 const kindOptions = [
   { value: 'all', label: 'Receitas e despesas' },
@@ -135,7 +136,7 @@ const statusOptions = [
   { value: 'all', label: 'Todos os status' },
   { value: 'pending', label: 'Pendentes' },
   { value: 'paid', label: 'Pagos / recebidos' },
-  { value: 'review', label: 'Em revisÃ£o' }
+  { value: 'review', label: 'Em revisão' }
 ]
 const accountOptions = computed(() => [
   { value: '', label: 'Todas as contas' },

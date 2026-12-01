@@ -38,12 +38,13 @@
       </template>
       <template #body>
         <main id="main-content" class="app-content" :class="{ 'app-content--planilha': activeScreen === 'planilha' }" tabindex="-1">
-          <div class="app-page-title"><h1>{{ currentItemLabel }}</h1><UButton v-if="activeScreen === 'dashboard'" :to="linkTo('planilha', { new: '1' })" class="glass-primary" icon="i-lucide-plus">Novo lançamento</UButton></div>
+          <div class="app-page-title"><h1>{{ currentItemLabel }}</h1><UButton v-if="activeScreen === 'dashboard' && !isMobile" :to="linkTo('planilha', { new: '1' })" class="glass-primary" icon="i-lucide-plus">Novo lançamento</UButton></div>
           <slot />
         </main>
       </template>
     </UDashboardPanel>
 
+    <UButton v-if="isMobile && !keyboardOpen" :to="linkTo('planilha', { new: '1' })" icon="i-lucide-plus" color="primary" size="xl" aria-label="Novo lançamento" class="app-fab" />
     <div v-if="isMobile && !keyboardOpen" ref="bottomNavigationElement" class="app-mobile-bar liquid-glass" :class="{ 'app-mobile-bar--compact': dockCompact }" :style="{ '--dock-index': dockIndex }">
       <span aria-hidden="true" class="app-mobile-lens" />
       <UNavigationMenu :items="bottomMenu" orientation="horizontal" as="nav" aria-label="Principal" :ui="bottomNavigationUi" />
@@ -241,7 +242,8 @@ onUnmounted(() => {
 .app-mobile-bar--compact [data-slot=link] { height: 48px; min-height: 48px; }
 .app-mobile-bar--compact .app-dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .app-shell--mobile { --app-content-gap: clamp(12px,4vw,22px); }
-.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset,76px) + var(--app-content-gap)); padding-inline: max(var(--app-content-gap),env(safe-area-inset-left)) max(var(--app-content-gap),env(safe-area-inset-right)); }
+.app-shell--mobile .app-content { padding-bottom: calc(var(--app-bottom-offset,76px) + 72px + var(--app-content-gap)); padding-inline: max(var(--app-content-gap),env(safe-area-inset-left)) max(var(--app-content-gap),env(safe-area-inset-right)); }
 .app-shell--mobile .app-header { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 @media (max-width: 380px) { .app-context { gap: 6px; font-size: .73rem; } .app-navbar { padding-inline: 8px; } .app-header-action { width: 44px; } }
+.app-fab { position: fixed; z-index: 41; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--app-bottom-offset, 56px) + 16px); width: 56px; height: 56px; justify-content: center; border-radius: 999px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); }
 </style>

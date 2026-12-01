@@ -9,7 +9,7 @@ import { uiThemeCss } from '../shared/uiTheme'
 
 setup((app) => {
   app.use(ui)
-  document.documentElement.dataset.uiPreset = 'default'
+  document.documentElement.dataset.uiPreset = 'glass'
   document.documentElement.toggleAttribute('data-glass-brand', true)
   document.documentElement.toggleAttribute('data-glass-neutral', true)
   let theme = document.getElementById('storybook-ui-theme')
@@ -18,7 +18,7 @@ setup((app) => {
     theme.id = 'storybook-ui-theme'
     document.head.append(theme)
   }
-  theme.textContent = uiThemeCss({ version: 1, preset: 'default' }, 'light')
+  theme.textContent = uiThemeCss({ version: 1, preset: 'glass' }, 'light')
 })
 
 const preview: Preview = {

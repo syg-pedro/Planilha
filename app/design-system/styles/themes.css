@@ -1,0 +1,6 @@
+:root[data-ui-preset="neon"] ::selection { background: color-mix(in srgb, var(--ui-secondary) 35%, transparent); }
+:root[data-ui-preset="neon"] .sheet__table td.is-cur { outline-color: var(--ui-secondary); background: color-mix(in srgb, var(--ui-secondary) 10%, transparent); }
+:root[data-ui-preset="neon"] .sheet__table td.is-today { box-shadow: inset 3px 0 0 var(--ui-secondary); color: var(--ui-secondary); }
+:root[data-ui-preset="neon"] .sheet__table td.is-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:root[data-ui-preset="glass"] .sheet__table td.is-cur { outline-color: var(--ui-secondary); border-radius: 6px; }

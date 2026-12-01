@@ -21,8 +21,8 @@ export function useFinanceUiTheme() {
       }
       element.textContent = uiThemeCss(preferences, mode)
       document.documentElement.dataset.uiPreset = resolved.preferences.preset
-      document.documentElement.toggleAttribute('data-glass-brand', resolved.preferences.preset === 'default' && !resolved.preferences.colors?.primary)
-      document.documentElement.toggleAttribute('data-glass-neutral', resolved.preferences.preset === 'default' && !resolved.preferences.colors?.neutral)
+      document.documentElement.toggleAttribute('data-glass-brand', resolved.preferences.preset === 'glass' && !resolved.preferences.colors?.primary)
+      document.documentElement.toggleAttribute('data-glass-neutral', resolved.preferences.preset === 'glass' && !resolved.preferences.colors?.neutral)
     }
   }
   return { apply }

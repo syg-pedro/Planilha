@@ -1,6 +1,16 @@
 <template>
   <UCard as="section" :aria-label="label" :ui="{ body: 'p-3 sm:p-4' }">
-    <div class="period-summary">
+    <button
+      type="button"
+      class="period-summary__toggle"
+      :aria-expanded="mobileOpen"
+      @click="mobileOpen = !mobileOpen"
+    >
+      <span class="period-summary__toggle-item"><span class="text-xs text-muted">Sobra prevista</span><strong class="tabular-nums" :class="totals.net < 0 ? 'text-error' : 'text-success'">{{ format(totals.net) }}</strong></span>
+      <span class="period-summary__toggle-item"><span class="text-xs text-muted">Falta pagar</span><strong class="tabular-nums text-highlighted">{{ format(totals.pendingExpense) }}</strong></span>
+      <BaseIcon name="chevron_down" :size="18" :class="{ 'rotate-180': mobileOpen }" aria-hidden="true" />
+    </button>
+    <div class="period-summary" :class="{ 'period-summary--closed': !mobileOpen }">
       <UCard
         role="group"
         aria-label="Falta pagar"
@@ -71,8 +81,10 @@ defineProps<{
 }>()
 const { format } = useCurrency()
 const moreOpen = ref(false)
+const mobileOpen = ref(false)
 </script>
 <style scoped>
+.period-summary__toggle { display: none; }
 .period-summary { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.5fr) auto; align-items: center; gap: var(--ds-space-6); }
 .period-summary__pending { min-width: 0; }
 .period-summary__pending-value { display: block; margin-block: var(--ds-space-2); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
@@ -86,7 +98,12 @@ const moreOpen = ref(false)
   .period-summary__more { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
-  .period-summary { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-5); }
+  .period-summary { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-5); margin-top: var(--ds-space-4); }
+  .period-summary--closed { display: none; }
+  .period-summary__toggle { display: flex; align-items: center; gap: var(--ds-space-5); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+  .period-summary__toggle-item { display: grid; gap: 2px; }
+  .period-summary__toggle-item strong { font-size: 18px; }
+  .period-summary__toggle > :last-child { margin-left: auto; color: var(--text3); }
   .period-summary__pending-value { font-size: 28px; }
   .period-summary__metrics { gap: var(--ds-space-3); }
   .period-summary__metrics dd { font-size: 14px; }

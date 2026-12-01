@@ -10,7 +10,7 @@
     :y-axis="false"
     :grid="false"
     :ui="{ base: 'transition-none' }"
-    aria-label="Receitas e despesas por mÃªs"
+    aria-label="Receitas e despesas por mês"
   />
 </template>
 <script setup lang="ts">
