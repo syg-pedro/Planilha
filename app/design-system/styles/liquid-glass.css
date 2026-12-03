@@ -17,14 +17,23 @@
 }
 :root.dark { --glass-highlight: rgb(203 242 230 / .3); --glass-reflect: rgb(212 255 244 / .11); }
 :root[data-glass-brand]:not([data-custom-palette]) { --ui-primary: #116b5e; }
-:root.dark[data-glass-brand]:not([data-custom-palette]) { --ui-primary: #79dec5; }
+:root.dark[data-glass-brand]:not([data-custom-palette]) { --ui-primary: #acc6bc; }
 :root[data-glass-neutral]:not([data-custom-palette]) {
   --ui-bg: #fbfdfc; --ui-bg-muted: #eef3f1; --ui-bg-elevated: #e5ede9; --ui-border: #d9e3df;
   --ui-text-highlighted: #152e30; --ui-text: #294244; --ui-text-muted: #536768;
 }
 :root.dark[data-glass-neutral]:not([data-custom-palette]) {
-  --ui-bg: #192b29; --ui-bg-muted: #132320; --ui-bg-elevated: #253a36; --ui-border: #354a46;
-  --ui-text-highlighted: #eff8f5; --ui-text: #d7e6e1; --ui-text-muted: #aec1bb;
+  --ui-bg: #151619; --ui-bg-muted: #0c0d10; --ui-bg-elevated: #202126; --ui-border: #35363d;
+  --ui-text-highlighted: #f4f4f6; --ui-text: #dcdee3; --ui-text-muted: #afb1bb;
+  --glass-canvas: var(--ui-bg-muted);
+  --glass-wash: radial-gradient(ellipse at 5% 80%, #17181c, transparent 45%), var(--glass-canvas);
+  --glass-highlight: rgb(245 246 250 / .24);
+  --glass-reflect: rgb(245 246 250 / .08);
+  --glass-deep: #121317;
+  --glass-ink: #f5f5f7;
+}
+:root.dark[data-glass-neutral]:not([data-custom-palette]) :is(.glass-sample,.glass-hero,.auth-brand) {
+  background-blend-mode: luminosity;
 }
 :root[data-glass-brand]:not(.dark,[data-custom-palette]) .bg-primary.text-inverted { color: var(--glass-ink); }
 body { background: var(--glass-wash); }
