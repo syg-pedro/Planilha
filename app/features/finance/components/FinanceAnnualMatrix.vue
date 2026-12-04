@@ -431,14 +431,14 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 8px 16px;
   color: var(--text3);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .planilha__general {
   color: var(--text2);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .planilha__detail-context {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--text2);
   margin: 0 0 12px;
 }
@@ -447,7 +447,7 @@ onBeforeUnmount(() => {
     gap: 10px;
   }
   .planilha__context {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }
 </style>

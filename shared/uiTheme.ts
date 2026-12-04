@@ -4,7 +4,7 @@ import { UI_COLOR_ALIASES, UI_ICON_SETS, UI_PRESET_IDS, type ThemeDoc, type UiCo
 
 export * from './uiThemeTypes'
 export const UI_THEME_PRESETS = presets
-export const UI_THEME_FONTS = ['Public Sans', 'Geist', 'Roboto', 'Figtree', 'Nunito', 'Manrope', 'Inter', 'Plus Jakarta Sans', 'Bricolage Grotesque', 'Outfit', 'Poppins', 'DM Sans'] as const
+export const UI_THEME_FONTS = ['Sistema', 'Public Sans', 'Geist', 'Roboto', 'Figtree', 'Nunito', 'Manrope', 'Inter', 'Plus Jakarta Sans', 'Bricolage Grotesque', 'Outfit', 'Poppins', 'DM Sans'] as const
 export const UI_DEFAULT_COLORS: Record<UiColorAlias, string> = { primary: 'green', secondary: 'blue', success: 'green', info: 'blue', warning: 'yellow', error: 'red', neutral: 'slate' }
 export const DEFAULT_UI_THEME: UiThemePreferences = { version: 1, preset: 'glass' }
 export const UI_SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
@@ -114,10 +114,12 @@ export function uiThemeCss(value: unknown, mode: 'light' | 'dark') {
   if (resolved.blackAsPrimary) tokens['--ui-primary'] = mode === 'dark' ? 'white' : 'black'
   tokens['--ui-radius'] = `${resolved.radius}rem`
   const fontStack = (family: string, fallback: string) => `'${family}', ${fallback}`
-  tokens['--font-sans'] = fontStack(resolved.font.sans, 'system-ui, sans-serif')
+  tokens['--font-sans'] = resolved.font.sans === 'Sistema'
+    ? '-apple-system, BlinkMacSystemFont, system-ui, sans-serif'
+    : fontStack(resolved.font.sans, 'system-ui, sans-serif')
   tokens['--font-mono'] = resolved.font.mono ? fontStack(resolved.font.mono, 'monospace') : 'ui-monospace, monospace'
   tokens['--finance-font-heading'] = resolved.font.serif ? fontStack(resolved.font.serif, 'serif') : 'var(--font-sans)'
   for (const [name, weight] of Object.entries({ normal: 400, medium: 500, semibold: 600, bold: 700, ...resolved.font.weights })) tokens[`--font-weight-${name}`] = String(weight)
-  const root = `:root {${Object.entries(tokens).map(([key, result]) => `${key}:${result};`).join('')}font-size:${resolved.fontSize}px;}`
+  const root = `:root {${Object.entries(tokens).map(([key, result]) => `${key}:${result};`).join('')}font-size:${resolved.fontSize / 16 * 100}%;}`
   return `${root}\nbody{font-family:var(--font-sans);font-weight:var(--font-weight-normal);line-height:${resolved.font.lineHeight ?? 1.5};letter-spacing:${resolved.font.letterSpacing ?? 0}em;text-transform:${resolved.font.uppercase ? 'uppercase' : 'none'};font-style:${resolved.font.italic ? 'italic' : 'normal'};}\nh1,h2,h3,h4,h5,h6{font-family:var(--finance-font-heading);font-weight:var(--font-weight-semibold);letter-spacing:inherit;}`
 }

@@ -11,6 +11,6 @@
 @import '../../design-system/styles/liquid-glass.css';
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
-  --font-mono: 'Public Sans', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }

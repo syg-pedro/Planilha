@@ -17,7 +17,7 @@
   /* Densidade compacta compartilhada por todas as telas e editores. */
   --ds-control-height: 32px;
   --ds-control-height-sm: 28px;
-  --ds-control-font-size: 14px;
+  --ds-control-font-size: 0.875rem;
   --ds-form-gap: var(--ds-space-3);
   --ds-field-gap: var(--ds-space-1);
   --ds-panel-padding: var(--ds-space-5);
@@ -127,7 +127,7 @@
 
 :root.dark { --ds-shadow-color: rgb(0 0 0 / 0.28); }
 @media (max-width: 767px) {
-  :root { --ds-control-height: 38px; --ds-control-height-sm: 34px; --ds-control-font-size: 16px; }
+  :root { --ds-control-height: 38px; --ds-control-height-sm: 34px; --ds-control-font-size: 1rem; }
 }
 
 /* Texto verde/vermelho: no tema claro o tom 500 do Nuxt UI fica abaixo de 4.5:1 sobre branco. */

@@ -166,8 +166,8 @@ async function add() {
 <style scoped>
 .cell-entries { display: grid; gap: var(--ds-space-6); }
 .cell-entries__wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
-.cell-entries__table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-.cell-entries__table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--text3); background: var(--bg2); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.cell-entries__table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.cell-entries__table th { text-align: left; font-size: 0.6875rem; font-weight: 600; color: var(--text3); background: var(--bg2); padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .cell-entries__table td { padding: 4px 6px; border-bottom: 1px solid var(--border); }
 .cell-entries__table tfoot td { font-weight: 700; border-bottom: 0; padding: 8px; }
 .cell-entries__table .num { text-align: right; }
@@ -177,6 +177,6 @@ async function add() {
 .is-paid .cell-entries__input { color: var(--text3); }
 .muted { color: var(--text3); margin: 0; }
 .cell-entries__new { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--ds-space-3); align-items: end; padding: var(--ds-space-5); background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); }
-.cell-entries__new h3 { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--text); }
-.cell-entries__error { grid-column: 1 / -1; margin: 0; color: var(--ds-text-danger); font-size: 12px; }
+.cell-entries__new h3 { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--text); }
+.cell-entries__error { grid-column: 1 / -1; margin: 0; color: var(--ds-text-danger); font-size: 0.75rem; }
 </style>

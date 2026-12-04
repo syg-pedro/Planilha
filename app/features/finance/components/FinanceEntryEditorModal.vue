@@ -605,7 +605,7 @@ function onDelete() {
 }
 .entry-editor__amount :deep(input) {
   height: 56px;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -624,7 +624,7 @@ function onDelete() {
   min-width: 0;
 }
 .entry-editor__label {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
 }
@@ -642,12 +642,12 @@ function onDelete() {
 }
 .entry-editor__hint {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text2);
 }
 .entry-editor__error {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--ds-text-danger);
 }
 .entry-editor__details {

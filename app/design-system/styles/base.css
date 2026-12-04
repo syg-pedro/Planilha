@@ -57,9 +57,9 @@ label {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border: 2px solid var(--border);
-  border-radius: 0;
+  background: var(--ui-text-muted);
+  border: 2px solid var(--surface2);
+  border-radius: var(--ds-radius-pill);
 }
 
 code,

@@ -217,7 +217,7 @@ const filterCount = computed(
     display: none;
   }
   .planilha-toolbar__new {
-    font-size: 12px;
+    font-size: 0.75rem;
     padding-inline: 10px;
   }
   .planilha-toolbar__new-full {

@@ -27,7 +27,7 @@
 }
 
 .field-label {
-  font-size: 12px !important;
+  font-size: 0.75rem !important;
   line-height: 1.25;
   text-transform: none !important;
   letter-spacing: normal !important;
@@ -41,7 +41,7 @@
   min-width: 0;
 }
 .base-field__label {
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.3;
   font-weight: 550;
   color: var(--text2);
@@ -49,7 +49,7 @@
 .base-field__hint,
 .base-field__error {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 .base-field__hint {
@@ -87,7 +87,7 @@
 }
 
 .sheet-title {
-  font-size: 16px !important;
+  font-size: 1rem !important;
 }
 
 :is(.field-row, .subs__pair) {
@@ -126,6 +126,6 @@
   :root {
     --ds-control-height: 38px;
     --ds-control-height-sm: 32px;
-    --ds-control-font-size: 16px;
+    --ds-control-font-size: 1rem;
   }
 }

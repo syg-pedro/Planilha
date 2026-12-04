@@ -539,23 +539,23 @@ function submitNamer() {
 .sheet__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
 .sheet__sep { width: 1px; height: 20px; background: var(--border-strong); }
 .sheet__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-.sheet__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 12px; color: var(--text3); align-items: center; }
+.sheet__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; font-size: 0.75rem; color: var(--text3); align-items: center; }
 .sheet__formula { display: grid; grid-template-columns: minmax(120px, 230px) auto 1fr auto; align-items: stretch; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
-.sheet__ref { padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--text); border-right: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet__ref { padding: 6px 10px; font-size: 0.8125rem; font-weight: 600; color: var(--text); border-right: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sheet__fx { padding: 6px 10px; font-style: italic; color: var(--text3); border-right: 1px solid var(--border); }
-.sheet__bar-input { min-width: 0; border: 0; padding: 6px 10px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text); background: transparent; }
+.sheet__bar-input { min-width: 0; border: 0; padding: 6px 10px; font: inherit; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--text); background: transparent; }
 .sheet__bar-input:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
 .sheet__bar-input[readonly] { color: var(--text3); }
-.sheet__hint, .sheet__status { margin: 0; min-height: 1.3em; font-size: 12px; color: var(--text3); font-variant-numeric: tabular-nums; }
+.sheet__hint, .sheet__status { margin: 0; min-height: 1.3em; font-size: 0.75rem; color: var(--text3); font-variant-numeric: tabular-nums; }
 .sheet__grid { position: relative; overflow: auto; max-height: min(72vh, 900px); border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); outline: none; }
 .sheet__grid:focus-visible { box-shadow: var(--ds-focus-ring); border-color: var(--primary); }
-.sheet__table { border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sheet__table { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 .sheet__table--income { margin-top: var(--ds-space-8); border-top: 1px solid var(--border-strong); }
 .sheet__table th, .sheet__table td { height: 30px; padding: 0 8px; white-space: nowrap; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-clip: padding-box; }
 .sheet__table td { background: var(--surface); color: var(--text); cursor: cell; user-select: none; }
 .sheet__table thead th { position: sticky; top: 0; z-index: 3; min-width: 112px; max-width: 140px; padding: 6px; white-space: normal; line-height: 1.2; text-align: center; font-weight: 600; color: var(--text); background: var(--surface2); }
 .sheet__head { cursor: pointer; user-select: none; }
-.sheet__head small { display: block; font-size: 11px; font-weight: 500; color: var(--text3); }
+.sheet__head small { display: block; font-size: 0.6875rem; font-weight: 500; color: var(--text3); }
 .sheet__head.is-card { box-shadow: inset 0 3px 0 var(--accent); }
 .sheet__head.is-hl { box-shadow: inset 0 -2px 0 var(--primary); }
 .sheet__head.is-card.is-hl { box-shadow: inset 0 3px 0 var(--accent), inset 0 -2px 0 var(--primary); }
@@ -580,8 +580,8 @@ function submitNamer() {
 .sheet__table td.is-cur { outline: 2px solid var(--primary); outline-offset: -2px; }
 .sheet__table td.is-today { box-shadow: inset 3px 0 0 var(--primary); }
 .sheet__yr { font-weight: 400; font-size: 0.85em; color: var(--text3); }
-.sheet__today { margin-left: 6px; padding: 0 5px; border-radius: var(--radius-xs); font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-dim); vertical-align: 1px; }
-.sheet__count { display: inline-block; min-width: 18px; margin-right: 6px; padding: 0 5px; border-radius: var(--radius-xs); font-size: 11px; font-weight: 600; line-height: 16px; text-align: center; color: var(--primary); background: var(--primary-dim); }
+.sheet__today { margin-left: 6px; padding: 0 5px; border-radius: var(--radius-xs); font-size: 0.6875rem; font-weight: 600; color: var(--primary); background: var(--primary-dim); vertical-align: 1px; }
+.sheet__count { display: inline-block; min-width: 18px; margin-right: 6px; padding: 0 5px; border-radius: var(--radius-xs); font-size: 0.6875rem; font-weight: 600; line-height: 16px; text-align: center; color: var(--primary); background: var(--primary-dim); }
 .sheet__paid-mark { margin-right: 4px; color: var(--ds-text-success); font-weight: 700; }
 .sheet__cell-input { width: 100%; min-width: 104px; height: 28px; padding: 0 6px; border: 0; font: inherit; font-variant-numeric: tabular-nums; text-align: right; color: var(--text); background: var(--surface); outline: 2px solid var(--primary); outline-offset: -2px; }
 .sheet__table td:has(> .sheet__cell-input) { padding: 0; }

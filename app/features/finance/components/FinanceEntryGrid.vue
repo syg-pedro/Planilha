@@ -172,12 +172,12 @@ function openRow(entry: FinanceEntry, event: MouseEvent) {
   padding: 4px 0;
 }
 .ledger__description strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .ledger__description small {
   color: var(--text3);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 .ledger__amount {
   display: grid;
@@ -187,7 +187,7 @@ function openRow(entry: FinanceEntry, event: MouseEvent) {
   font-variant-numeric: tabular-nums;
 }
 .ledger__amount strong {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .ledger__income strong {
   color: var(--success);
@@ -199,7 +199,7 @@ function openRow(entry: FinanceEntry, event: MouseEvent) {
   animation: ds-saved-row 600ms ease-out;
 }
 .ledger__count {
-  font-size: 11px;
+  font-size: 0.6875rem;
   color: var(--text3);
   margin: 8px 14px;
 }
@@ -216,13 +216,13 @@ function openRow(entry: FinanceEntry, event: MouseEvent) {
     padding: 2px 0;
   }
   .ledger__description strong {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .ledger__description small {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .ledger__amount strong {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .ledger__status {
     width: 44px;

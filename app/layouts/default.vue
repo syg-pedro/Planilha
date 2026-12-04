@@ -232,7 +232,7 @@ onUnmounted(() => {
 .app-content { width: 100%; max-width: 1480px; margin: 0 auto; padding: 8px var(--app-content-gap) var(--app-content-gap); outline: none; }
 .app-content--planilha { max-width: none; }
 .app-page-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block: 4px 20px; }
-.app-page-title h1 { margin: 0; color: var(--ui-text-highlighted); font-size: clamp(1.9rem,3.2vw,2.9rem); font-weight: 650; line-height: 1.12; letter-spacing: -.045em; }
+.app-page-title h1 { margin: 0; color: var(--ui-text-highlighted); font-size: clamp(2.125rem,3.2vw,2.75rem); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; }
 .app-page-title .finance-button { min-height: 44px; padding-inline: 16px; }
 .app-mobile-bar { position: fixed; z-index: 40; inset-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 390px; margin-inline: auto; border-radius: 36px; padding: 4px; }
 .app-mobile-bar [data-slot=link] { position: relative; height: 52px; min-height: 52px; border-radius: 24px; }

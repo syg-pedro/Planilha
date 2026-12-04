@@ -80,8 +80,8 @@ export default defineNuxtConfig({
       name: 'Planilha',
       short_name: 'Planilha',
       description: 'Organize despesas, receitas e cartões em uma planilha financeira.',
-      theme_color: '#103937',
-      background_color: '#103937',
+      theme_color: '#151619',
+      background_color: '#151619',
       display: 'standalone',
       start_url: '/',
       id: '/',
@@ -139,9 +139,7 @@ export default defineNuxtConfig({
         'data-theme': 'light'
       },
       link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' },
         { rel: 'icon', type: 'image/x-icon', sizes: '16x16 32x32 48x48', href: '/favicon.ico?v=2' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=2' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
@@ -149,7 +147,9 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#103937' },
+        { name: 'color-scheme', content: 'light dark' },
+        { key: 'chrome-light', name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#fbfdfc' },
+        { key: 'chrome-dark', name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#151619' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
         { name: 'apple-mobile-web-app-title', content: 'Planilha' },

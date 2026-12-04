@@ -102,12 +102,12 @@ const mobileOpen = ref(false)
   .period-summary--closed { display: none; }
   .period-summary__toggle { display: flex; align-items: center; gap: var(--ds-space-5); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
   .period-summary__toggle-item { display: grid; gap: 2px; }
-  .period-summary__toggle-item strong { font-size: 18px; }
+  .period-summary__toggle-item strong { font-size: 1.125rem; }
   .period-summary__toggle > :last-child { margin-left: auto; color: var(--text3); }
-  .period-summary__pending-value { font-size: 28px; }
+  .period-summary__pending-value { font-size: 1.75rem; }
   .period-summary__metrics { gap: var(--ds-space-3); }
-  .period-summary__metrics dd { font-size: 14px; }
-  .period-summary__metrics dt { font-size: 11px; }
+  .period-summary__metrics dd { font-size: 0.875rem; }
+  .period-summary__metrics dt { font-size: 0.6875rem; }
   .period-summary__more { grid-column: 1 / -1; }
 }
 </style>

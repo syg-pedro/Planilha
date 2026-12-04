@@ -3,5 +3,5 @@
 body { color: var(--ui-text); }
 .finance-control { min-height: var(--ds-control-height); font-size: var(--ds-control-font-size); }
 @media (max-width: 767px) {
-  [data-slot='input'], [data-slot='textarea'] { font-size: 16px; }
+  [data-slot='input'], [data-slot='textarea'] { font-size: 1rem; }
 }

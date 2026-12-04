@@ -57,7 +57,7 @@ export const presets: ThemePreset[] = [{
     },
     colors: { primary: 'glass-green', secondary: 'glass-blue', success: 'glass-green', info: 'glass-blue', warning: 'glass-orange', error: 'glass-red', neutral: 'glass-gray' },
     radius: 0.75,
-    font: { sans: 'Geist', mono: 'Geist Mono' },
+    font: { sans: 'Sistema' },
     style: {
       tokenShades: {
         '--ui-bg': { dark: 950 },

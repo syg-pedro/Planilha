@@ -21,7 +21,7 @@
   input[type="search"],
   select,
   textarea {
-    font-size: 16px !important;
+    font-size: 1rem !important;
     height: var(--ds-control-height);
   }
   textarea {
@@ -125,7 +125,7 @@ textarea.ds-field {
   color: var(--ds-color-state-success);
   border-radius: var(--radius-pill);
   padding: 2px var(--ds-space-3);
-  font-size: 10.5px;
+  font-size: 0.6875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -135,7 +135,7 @@ textarea.ds-field {
   color: var(--ds-color-state-warning);
   border-radius: var(--radius-pill);
   padding: 2px var(--ds-space-3);
-  font-size: 10.5px;
+  font-size: 0.6875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -145,7 +145,7 @@ textarea.ds-field {
   color: var(--ds-color-state-danger);
   border-radius: var(--radius-pill);
   padding: 2px var(--ds-space-3);
-  font-size: 10.5px;
+  font-size: 0.6875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -155,7 +155,7 @@ textarea.ds-field {
   --ag-background-color: var(--ds-color-surface-card);
   --ag-foreground-color: var(--ds-color-text-primary);
   --ag-header-background-color: var(--ds-color-surface-card-soft);
-  --ag-font-size: 12px;
+  --ag-font-size: 0.75rem;
   --ag-border-color: var(--ds-color-border-default);
   --ag-borders: solid var(--ds-border-width);
   --ag-border-radius: var(--ds-radius-sm);
