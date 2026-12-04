@@ -5,7 +5,7 @@ import { LocalNotifications } from '@capacitor/local-notifications'
 import { applyFilters, buildCardBreakdown, buildCashflowSeries, buildCategoryBreakdown, buildExpensePaymentCycles, buildHeatmap, buildProjection, computeKpis, excludeBenefitEntries } from '#shared/finance'
 import { DARK_COLORS, DEFAULT_DASHBOARD_CONFIG } from '#shared/constants'
 import { createDefaultOnboardingState } from '#shared/onboarding'
-import { normalizeUiTheme, type UiThemePreferences } from '#shared/uiTheme'
+import { DEFAULT_UI_THEME, normalizeUiTheme, type UiThemePreferences } from '#shared/uiTheme'
 import { useFinanceUiTheme } from '~/features/finance/composables/useFinanceUiTheme'
 import { syncFinanceWidgetSnapshot } from '~/features/finance/utils/financeWidget'
 import type {
@@ -213,7 +213,8 @@ export const useFinanceStore = defineStore('finance', () => {
     const effective = resolveEffectiveTheme()
     root.dataset.theme = effective
     root.classList.toggle('dark', DARK_THEMES.has(effective))
-    uiThemeRuntime.apply(settings.value.dashboardConfig.uiTheme, effective === 'dark' ? 'dark' : 'light')
+    if (effective === 'dark') uiThemeRuntime.apply(DEFAULT_UI_THEME, 'dark')
+    else uiThemeRuntime.apply(settings.value.dashboardConfig.uiTheme, 'light')
   }
 
   const setThemeMode = (mode: ThemeMode) => {

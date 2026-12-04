@@ -220,7 +220,14 @@ watch(user, async (newUser, oldUser) => {
   }
 }, { immediate: false })
 
+let systemScheme: MediaQueryList | undefined
+const onSystemSchemeChange = () => {
+  if (store.settings.themeMode === 'system') store.applyTheme()
+}
+
 onMounted(async () => {
+  systemScheme = window.matchMedia('(prefers-color-scheme: dark)')
+  systemScheme.addEventListener('change', onSystemSchemeChange)
   // O tema padrão precisa ser aplicado no cliente antes de qualquer chamada remota.
   // Assim, uma sincronização do head durante a hidratação não pode exibir os tokens claros.
   store.applyTheme()
@@ -255,16 +262,11 @@ onMounted(async () => {
     }
   }
 
-  const mq = window.matchMedia('(prefers-color-scheme: dark)')
-  mq.addEventListener('change', () => {
-    if (store.settings.themeMode === 'system') {
-      store.applyTheme()
-    }
-  })
   appReady.value = true
 })
 
 onUnmounted(() => {
+  systemScheme?.removeEventListener('change', onSystemSchemeChange)
   if (webUpdateTimer) window.clearInterval(webUpdateTimer)
 })
 </script>
