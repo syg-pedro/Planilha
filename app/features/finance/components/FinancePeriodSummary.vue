@@ -86,7 +86,7 @@ const mobileOpen = ref(false)
 <style scoped>
 .period-summary__toggle { display: none; }
 .period-summary { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.5fr) auto; align-items: center; gap: var(--ds-space-6); }
-.period-summary__pending { min-width: 0; }
+.period-summary__pending { min-width: 0; border-radius: var(--ds-radius-sm); }
 .period-summary__pending-value { display: block; margin-block: var(--ds-space-2); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
 .period-summary__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-5); }
 .period-summary__metrics > div { display: grid; min-width: 0; gap: var(--ds-space-1); }

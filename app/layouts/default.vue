@@ -216,14 +216,14 @@ onUnmounted(() => {
 
 <style>
 .app-shell { --app-content-gap: clamp(18px, 2.4vw, 36px); background: var(--glass-wash); color: var(--ui-text); min-width: 0; }
-.app-sidebar { margin: 16px 0 16px 16px; border-radius: 26px; padding: 10px 4px; min-height: 0; }
+.app-sidebar { margin: 16px 0 16px 16px; border-radius: var(--glass-card-radius); padding: 10px 4px; min-height: 0; }
 .app-brand,.app-context { display: flex; align-items: center; gap: 10px; }
 .app-brand { min-height: 48px; color: var(--ui-text-highlighted); font-size: 1.35rem; letter-spacing: -.04em; font-weight: 680; }
 .app-brand img { width: 34px; border-radius: 10px; }
 .app-context { color: var(--ui-text-muted); font-size: .83rem; font-weight: 600; }
 .app-context img { width: 29px; border-radius: 8px; }
 .app-sidebar nav [data-slot=link],.app-sidebar nav button { min-height: 44px; }
-.app-sidebar nav [aria-current=page]::before { border-radius: 16px; background: color-mix(in srgb,var(--ui-primary) 12%,var(--ui-bg)); box-shadow: inset 0 1px 1px var(--glass-highlight); }
+.app-sidebar nav [aria-current=page]::before { border-radius: var(--ds-radius-sm); background: color-mix(in srgb,var(--ui-primary) 12%,var(--ui-bg)); box-shadow: inset 0 1px 1px var(--glass-highlight); }
 .app-skip-link { position: fixed; z-index: 1100; top: 8px; left: 8px; padding: 10px; transform: translateY(-180%); background: var(--ui-bg); outline: 2px solid var(--ui-primary); }
 .app-skip-link:focus { transform: none; }
 .app-header { flex-shrink: 0; padding-top: env(safe-area-inset-top,0px); }
