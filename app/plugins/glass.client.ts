@@ -35,11 +35,25 @@ export default defineNuxtPlugin((nuxtApp) => {
     })
   }
   document.addEventListener('pointermove', reflect, { passive: true })
-  document.addEventListener('pointerdown', reflect, { passive: true })
+  function press(event: PointerEvent) {
+    reflect(event)
+    if (event.button !== 0 || !event.isPrimary || prefs.value.still || prefs.value.solid || reduced.matches) return
+    const control = event.target instanceof Element
+      ? event.target.closest<HTMLElement>('.finance-button, .glass-chip, .glass-tabs [role="tab"], .app-mobile-bar a')
+      : null
+    if (!control || control.matches(':disabled, [aria-disabled="true"]')) return
+    control.animate([
+      { scale: '1', boxShadow: 'inset 0 0 0 transparent' },
+      { scale: '.97 1.02', boxShadow: 'inset 2px 1px 5px var(--glass-highlight)', offset: .22 },
+      { scale: '1.01 .99', boxShadow: 'inset -2px -1px 3px var(--glass-highlight)', offset: .62 },
+      { scale: '1', boxShadow: 'inset 0 0 0 transparent' },
+    ], { duration: 380, easing: 'ease-out', id: 'glass-press' })
+  }
+  document.addEventListener('pointerdown', press, { passive: true })
   nuxtApp.vueApp.onUnmount(() => {
     stop()
     cancelAnimationFrame(pending)
     document.removeEventListener('pointermove', reflect)
-    document.removeEventListener('pointerdown', reflect)
+    document.removeEventListener('pointerdown', press)
   })
 })

@@ -23,8 +23,8 @@
   --ui-text-highlighted: #152e30; --ui-text: #294244; --ui-text-muted: #536768; --ui-text-dimmed: #596b69;
 }
 :root.dark[data-glass-neutral]:not([data-custom-palette]) {
-  --ui-bg: #101113; --ui-bg-muted: #08090b; --ui-bg-elevated: #191a1e; --ui-border: #292a30;
-  --ui-bg-accented: #222329; --ui-border-muted: #222329; --ui-border-accented: #393b44;
+  --ui-bg: #060606; --ui-bg-muted: #000000; --ui-bg-elevated: #121212; --ui-border: #232323;
+  --ui-bg-accented: #191919; --ui-border-muted: #191919; --ui-border-accented: #343434;
   --ui-text-highlighted: #f4f4f6; --ui-text: #dcdee3; --ui-text-muted: #afb1bb; --ui-text-dimmed: #a2a4ad;
   --glass-canvas: var(--ui-bg-muted);
   --glass-wash: var(--glass-canvas);
@@ -32,11 +32,11 @@
   --glass-reflect: rgb(245 246 250 / .045);
   --glass-edge: color-mix(in srgb, var(--ui-text) 12%, transparent);
   --glass-shadow: inset 0 1px 1px var(--glass-highlight), 0 4px 12px rgb(0 0 0 / .32);
-  --glass-deep: #0d0e11;
+  --glass-deep: #030303;
   --glass-ink: #f5f5f7;
 }
 :root.dark[data-glass-neutral]:not([data-custom-palette]) :is(.glass-sample,.glass-hero,.auth-brand) {
-  background-image: linear-gradient(110deg, rgb(8 9 11 / .85), rgb(8 9 11 / .58)), var(--glass-wallpaper);
+  background-image: linear-gradient(110deg, rgb(0 0 0 / .93), rgb(0 0 0 / .76)), var(--glass-wallpaper);
   background-blend-mode: normal, luminosity;
 }
 :root[data-glass-brand]:not(.dark,[data-custom-palette]) .bg-primary.text-inverted { color: var(--glass-ink); }
